@@ -65,3 +65,17 @@ Result: DOMAIN.md rewritten (7 sources, crown table, optics rules, algorithm, wo
 Coverage PDFs not downloaded: cgtfinances.fr returns 403 to automated clients; Diana saves them.
 Explain-back: pending.
 Claude mistakes caught: none yet — Diana's verification pending.
+
+## 2026-12-05 — Phase 1 — Domain models (1.2)
+Prompt (summary): Pydantic models for Sécu rules and coverage tables; explain first.
+Plan approved: yes.
+Decision: `Clause.formula` is a discriminated union (`percent_brss` | `flat_amount` | `full`)
+instead of a free-text "300 %" parsed later. Money/percent type `Amount` = Decimal that
+refuses floats. `CoverageTable.find()` returns None when no clause matches — the agent's
+handoff signal. Table-level `includes_secu` records how the table reads percentages.
+Result: `domain/{money,coverage,rules}.py`, `tests/test_domain.py`. `make check`: ruff ok,
+mypy ok (13 files), 13 tests passed.
+Explain-back: pending.
+Claude mistakes caught: none.
+Weak spots: period_years and frame sub-cap are stored but not applied yet (calculator, Phase 2);
+"dents visibles" mapping waits for Diana.
