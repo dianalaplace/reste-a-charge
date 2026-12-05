@@ -31,3 +31,13 @@ B. `LLM_PROVIDER=gemini` by default; `LLM_PROVIDER=anthropic` switches back with
   Gemini thought signatures are kept in `ToolUseBlock.signature` and sent back unchanged.
 - Costs in traces are `null` for Gemini until its prices are added to `pricing.py`.
 - Revisit for the full eval bench (Phase 5) if rate limits make pass^4 runs impractical.
+
+## Update 2026-12-06 — model choice from the first real runs
+
+- `gemini-2.5-flash` returns 404 for new users. Models listed for the key include
+  gemini-3.5-flash, gemini-3.5-flash-lite and gemini-3.8-flash.
+- Free tier on gemini-3.8-flash: 5 requests/minute and **20 requests/day** — exhausted by one
+  scenario run. Default switched to **gemini-3.5-flash-lite** (separate quota; 10/10 scenarios).
+- The client waits and retries on per-minute 429s, and fails fast on per-day quotas.
+- Consequence for Phase 5: pass^4 on 100 tasks (~1,500 calls) does not fit the free tier in one
+  day. Options: a paid tier, spreading runs over days, or a smaller bench. To decide then.

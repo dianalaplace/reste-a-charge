@@ -1,11 +1,13 @@
 """Gemini implementation of `LLMClient`, on the official google-genai SDK (ADR 0002)."""
 
 import base64
+import re
+import time
 import uuid
 from collections.abc import Sequence
 
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 from reste_a_charge.llm.base import (
     ContentBlock,
@@ -52,11 +54,8 @@ class GeminiClient:
             else None,
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
-        response = self._client.models.generate_content(
-            model=self._model,
-            contents=[_to_content(m, tool_names) for m in messages],
-            config=config,
-        )
+        contents = [_to_content(m, tool_names) for m in messages]
+        response = self._generate_with_retry(contents, config)
         candidate = response.candidates[0] if response.candidates else None
         parts = candidate.content.parts if candidate and candidate.content else None
         content: list[ContentBlock] = []
@@ -92,6 +91,31 @@ class GeminiClient:
                 cache_read_input_tokens=(usage.cached_content_token_count or 0) if usage else 0,
             ),
         )
+
+    def _generate_with_retry(
+        self, contents: list[types.Content], config: types.GenerateContentConfig
+    ) -> types.GenerateContentResponse:
+        """Free-tier quotas are per minute: on 429, wait the delay the API asks for, then retry."""
+        for attempt in range(MAX_RATE_LIMIT_RETRIES + 1):
+            try:
+                return self._client.models.generate_content(
+                    model=self._model, contents=contents, config=config
+                )
+            except errors.ClientError as exc:
+                daily = "per day" in str(exc)  # waiting a minute will not help
+                if exc.code != 429 or daily or attempt == MAX_RATE_LIMIT_RETRIES:
+                    raise
+                time.sleep(_retry_delay(str(exc)))
+        raise AssertionError("unreachable")
+
+
+MAX_RATE_LIMIT_RETRIES = 6
+
+
+def _retry_delay(message: str) -> float:
+    """Seconds to wait, from 'Please retry in 10.14s' in the error; 20 s if absent."""
+    match = re.search(r"retry in ([0-9.]+)s", message)
+    return float(match.group(1)) + 1.0 if match else 20.0
 
 
 def _declaration(tool: ToolSpec) -> types.FunctionDeclaration:

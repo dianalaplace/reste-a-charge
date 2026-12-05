@@ -131,3 +131,18 @@ Phase 3 exit criteria are still to run.
 Claude mistakes caught: (1) an f-string regex `rf"\d{1,3}"` would have been formatted as a
 tuple — caught before running, rewritten with concatenation; (2) literal no-break spaces in a
 regex flagged by ruff.
+
+## 2026-12-06 — Phase 3 — First real runs on Gemini; 10 scripted scenarios
+Prompt (summary): Diana added a Gemini key; run hello and the Phase 3 scenarios.
+Result: `make hello` works (trace with tokens, latency 2.8 s; cost null — no Gemini prices yet).
+Phase 0 exit criterion met. `make scenarios` (new runner, `evals/scenarios.json`, code checks
+only): **10/10 passed on gemini-3.5-flash-lite**, one run each — results are run-dependent,
+pass^k not measured yet. Report committed: `evals/reports/scenarios-20261205T225824.json`.
+Checks: no unsupported euro amount, expected out-of-pocket present, handoff as expected
+(S07 mixed optics, S09 member pushing for an implant guess), expected tools called.
+Observed weak spots (reading the answers, not caught by the checks):
+- internal line ids leak into answers ("line l1") — playbook fix for Phase 6;
+- amounts copied as "440.00 €" (dot) in French answers — format in tool output;
+- compute_reimbursement sometimes called twice (S05, S06, S10) — wasted calls.
+Claude mistakes caught: default model id `gemini-2.5-flash` was a guess and is retired (404);
+free-tier daily quota (20/day on 3.8-flash) not anticipated — burned by the first run.
