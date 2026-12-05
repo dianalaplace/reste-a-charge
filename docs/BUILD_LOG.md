@@ -79,3 +79,16 @@ Explain-back: pending.
 Claude mistakes caught: none.
 Weak spots: period_years and frame sub-cap are stored but not applied yet (calculator, Phase 2);
 "dents visibles" mapping waits for Diana.
+
+## 2026-12-05 — Phase 1 — Base coverage table and Sécu crown rules as JSON (1.3)
+Prompt (summary): convert the in-scope lines of Alan MEF 2026 base to JSON; Sécu crown rules too.
+Plan approved: yes.
+Decision: 17 clauses (dental crowns/bridges/temporary × 3 baskets; glasses × 4 complexities ×
+2 classes). The PDF's single dental 100 % Santé line is repeated per act type so `find()` stays
+exact. 9 Sécu crown rules from ameli (2026-01-01). Loader in `coverage/loader.py`.
+A checklist `data/coverage/VERIFY_mef26-base.md` records Diana's line-by-line check.
+Result: `make check` green — mypy 15 files, 16 tests.
+Explain-back: pending. Diana's verification: pending.
+Claude mistakes caught: none yet.
+Weak spots: rule act types (material + tooth) are not yet mapped to clause act types
+(visible / non-visible) — needs Diana's definition of "dents visibles".

@@ -1,0 +1,214 @@
+{
+  "id": "mef26-base",
+  "name": "Alan MEF 2026 — base",
+  "year": 2026,
+  "source_url": "https://www.cgtfinances.fr/IMG/pdf/alan_-_tableau_de_garanties_base.pdf",
+  "includes_secu": true,
+  "clauses": [
+    {
+      "id": "mef26-base.dental.fixed-visible.100-sante",
+      "category": "dental",
+      "act_type": "crown_or_bridge_visible",
+      "basket": "100_sante",
+      "formula": {
+        "kind": "full"
+      },
+      "label_fr": "Prothèses dentaires et couronnes remboursées par la Sécurité sociale (panier 100% santé) — Entièrement remboursé",
+      "source_page": 5
+    },
+    {
+      "id": "mef26-base.dental.fixed-non-visible.100-sante",
+      "category": "dental",
+      "act_type": "crown_or_bridge_non_visible",
+      "basket": "100_sante",
+      "formula": {
+        "kind": "full"
+      },
+      "label_fr": "Prothèses dentaires et couronnes remboursées par la Sécurité sociale (panier 100% santé) — Entièrement remboursé",
+      "source_page": 5
+    },
+    {
+      "id": "mef26-base.dental.temporary.100-sante",
+      "category": "dental",
+      "act_type": "crown_temporary",
+      "basket": "100_sante",
+      "formula": {
+        "kind": "full"
+      },
+      "label_fr": "Prothèses dentaires et couronnes remboursées par la Sécurité sociale (panier 100% santé) — Entièrement remboursé",
+      "source_page": 5
+    },
+    {
+      "id": "mef26-base.dental.fixed-visible.maitrise",
+      "category": "dental",
+      "act_type": "crown_or_bridge_visible",
+      "basket": "maitrise",
+      "formula": {
+        "kind": "percent_brss",
+        "percent": "375"
+      },
+      "label_fr": "Prothèses dentaires fixes (couronnes et bridges): dents visibles — Panier maîtrisé — 375 %",
+      "source_page": 5
+    },
+    {
+      "id": "mef26-base.dental.fixed-visible.libre",
+      "category": "dental",
+      "act_type": "crown_or_bridge_visible",
+      "basket": "libre",
+      "formula": {
+        "kind": "percent_brss",
+        "percent": "300"
+      },
+      "label_fr": "Prothèses dentaires fixes (couronnes et bridges): dents visibles — Panier libre — 300 %",
+      "source_page": 5
+    },
+    {
+      "id": "mef26-base.dental.fixed-non-visible.maitrise",
+      "category": "dental",
+      "act_type": "crown_or_bridge_non_visible",
+      "basket": "maitrise",
+      "formula": {
+        "kind": "percent_brss",
+        "percent": "375"
+      },
+      "label_fr": "Prothèses dentaires fixes (couronnes et bridges): dents non-visibles — Panier maîtrisé — 375 %",
+      "source_page": 5
+    },
+    {
+      "id": "mef26-base.dental.fixed-non-visible.libre",
+      "category": "dental",
+      "act_type": "crown_or_bridge_non_visible",
+      "basket": "libre",
+      "formula": {
+        "kind": "percent_brss",
+        "percent": "250"
+      },
+      "label_fr": "Prothèses dentaires fixes (couronnes et bridges): dents non-visibles — Panier libre — 250 %",
+      "source_page": 5
+    },
+    {
+      "id": "mef26-base.dental.temporary.maitrise",
+      "category": "dental",
+      "act_type": "crown_temporary",
+      "basket": "maitrise",
+      "formula": {
+        "kind": "percent_brss",
+        "percent": "375"
+      },
+      "label_fr": "Prothèses dentaires provisoires — Panier maîtrisé — 375 %",
+      "source_page": 5
+    },
+    {
+      "id": "mef26-base.dental.temporary.libre",
+      "category": "dental",
+      "act_type": "crown_temporary",
+      "basket": "libre",
+      "formula": {
+        "kind": "percent_brss",
+        "percent": "300"
+      },
+      "label_fr": "Prothèses dentaires provisoires — Panier libre — 300 %",
+      "source_page": 5
+    },
+    {
+      "id": "mef26-base.optical.simple.100-sante",
+      "category": "optical",
+      "act_type": "glasses_simple",
+      "basket": "100_sante",
+      "formula": {
+        "kind": "full"
+      },
+      "label_fr": "Verres simples et monture — 100 % Santé — Entièrement remboursé",
+      "source_page": 4
+    },
+    {
+      "id": "mef26-base.optical.simple.libre",
+      "category": "optical",
+      "act_type": "glasses_simple",
+      "basket": "libre",
+      "formula": {
+        "kind": "flat_amount",
+        "amount": "170.00",
+        "frame_cap": "50.00",
+        "period_years": 2
+      },
+      "label_fr": "Verres simples et monture — Hors 100 % Santé — 170 € dont 50 € de monture",
+      "source_page": 4
+    },
+    {
+      "id": "mef26-base.optical.complex-single-vision.100-sante",
+      "category": "optical",
+      "act_type": "glasses_complex_single_vision",
+      "basket": "100_sante",
+      "formula": {
+        "kind": "full"
+      },
+      "label_fr": "Verres complexes unifocaux — 100 % Santé — Entièrement remboursé",
+      "source_page": 4
+    },
+    {
+      "id": "mef26-base.optical.complex-single-vision.libre",
+      "category": "optical",
+      "act_type": "glasses_complex_single_vision",
+      "basket": "libre",
+      "formula": {
+        "kind": "flat_amount",
+        "amount": "270.00",
+        "frame_cap": "50.00",
+        "period_years": 2
+      },
+      "label_fr": "Verres complexes unifocaux — Hors 100 % Santé — 270 € dont 50 € de monture",
+      "source_page": 4
+    },
+    {
+      "id": "mef26-base.optical.complex-multifocal.100-sante",
+      "category": "optical",
+      "act_type": "glasses_complex_multifocal",
+      "basket": "100_sante",
+      "formula": {
+        "kind": "full"
+      },
+      "label_fr": "Verres complexes multifocaux — 100 % Santé — Entièrement remboursé",
+      "source_page": 4
+    },
+    {
+      "id": "mef26-base.optical.complex-multifocal.libre",
+      "category": "optical",
+      "act_type": "glasses_complex_multifocal",
+      "basket": "libre",
+      "formula": {
+        "kind": "flat_amount",
+        "amount": "350.00",
+        "frame_cap": "50.00",
+        "period_years": 2
+      },
+      "label_fr": "Verres complexes multifocaux — Hors 100 % Santé — 350 € dont 50 € de monture",
+      "source_page": 4
+    },
+    {
+      "id": "mef26-base.optical.very-complex.100-sante",
+      "category": "optical",
+      "act_type": "glasses_very_complex",
+      "basket": "100_sante",
+      "formula": {
+        "kind": "full"
+      },
+      "label_fr": "Verres très complexes et monture — 100 % Santé — Entièrement remboursé",
+      "source_page": 4
+    },
+    {
+      "id": "mef26-base.optical.very-complex.libre",
+      "category": "optical",
+      "act_type": "glasses_very_complex",
+      "basket": "libre",
+      "formula": {
+        "kind": "flat_amount",
+        "amount": "450.00",
+        "frame_cap": "50.00",
+        "period_years": 2
+      },
+      "label_fr": "Verres très complexes et monture — Hors 100 % Santé — 450 € dont 50 € de monture",
+      "source_page": 4
+    }
+  ]
+}
