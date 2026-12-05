@@ -42,3 +42,6 @@ files = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Do not rely on the editable-install .pth file: macOS can flag it hidden and
+# Python then skips it.
+pythonpath = ["src"]
