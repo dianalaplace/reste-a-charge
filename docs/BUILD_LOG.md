@@ -53,3 +53,15 @@ Exit criteria: CI green on GitHub (run 47537726473) — met. `make check` passes
 Trace after a real hello call — deferred: no paid Anthropic API key yet. Phases 1–2 need no LLM.
 Decision (Diana): add a Gemini provider at the start of Phase 3 (free tier) and record it in
 ADR 0002; Claude stays available behind the same `LLMClient` interface. `make hello` runs then.
+
+## 2026-12-05 — Phase 1 — Domain rules with sources (1.1)
+Prompt (summary): fill docs/DOMAIN.md from official sources; compressed scope (crowns + glasses,
+15 golden cases) because of the application deadline.
+Plan approved: yes.
+Decision: ameli.fr pages (dated 2026) for dental baskets, BRSS and ceilings; Légifrance for the
+contrat responsable optics ceilings and class B tariffs. Anything not on a read page is
+`TODO(domain)`. Five open questions listed for Diana at the end of DOMAIN.md.
+Result: DOMAIN.md rewritten (7 sources, crown table, optics rules, algorithm, worked example).
+Coverage PDFs not downloaded: cgtfinances.fr returns 403 to automated clients; Diana saves them.
+Explain-back: pending.
+Claude mistakes caught: none yet — Diana's verification pending.
