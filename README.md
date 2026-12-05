@@ -5,7 +5,7 @@ An AI agent that answers in seconds, with every euro computed by deterministic c
 every rule cited to a clause of the coverage table. Plus an open, τ-bench-style evaluation
 bench that simulates members and measures whether the agent can be trusted *every time*.
 
-> Status: 🚧 Phase 0 — setup. See [docs/PLAN.md](docs/PLAN.md).
+> Status: 🚧 Phase 1 — domain model and golden set. See [docs/PLAN.md](docs/PLAN.md).
 
 > Not affiliated with Alan. Public coverage tables are used as example data.
 > All quotes, members and conversations are synthetic.

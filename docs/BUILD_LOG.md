@@ -47,3 +47,9 @@ explicit `UserMessageParam`/`AssistantMessageParam`. (2) Tests and `python -m` f
 skips it. Fixed by putting `src` on `PYTHONPATH` in the Makefile and pytest config.
 Weak spots: thinking blocks are not yet carried across tool-use turns (TODO phase 3);
 Haiku cache-read price is an assumption, marked in `pricing.py`.
+
+## 2026-12-05 — Phase 0 — closed
+Exit criteria: CI green on GitHub (run 47537726473) — met. `make check` passes locally — met.
+Trace after a real hello call — deferred: no paid Anthropic API key yet. Phases 1–2 need no LLM.
+Decision (Diana): add a Gemini provider at the start of Phase 3 (free tier) and record it in
+ADR 0002; Claude stays available behind the same `LLMClient` interface. `make hello` runs then.
