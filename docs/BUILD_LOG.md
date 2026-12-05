@@ -29,3 +29,21 @@ Result: `uv.lock`, `.pre-commit-config.yaml`, `tests/test_smoke.py`, `__version_
 `make check`: ruff ok, mypy ok (1 file), pytest 1 passed.
 Explain-back: pending.
 Claude mistakes caught: none.
+
+## 2026-12-05 — Phase 0 — CI, LLM layer, tracing, hello (0.2–0.5)
+Prompt (summary): approve 0.2–0.5 as one block to save time; create public GitHub repo.
+Plan approved: yes (one approval for four tasks, deadline pressure).
+Decision: our own `Message`/`ContentBlock`/`LLMResponse` types (Pydantic) behind an
+`LLMClient` Protocol; Claude SDK types never leave `llm/claude.py`. Tracing is a wrapper
+(`TracedLLM`) so it works for any provider and for `FakeLLM`. Cost in `Decimal` from one
+price table with its source. CI = GitHub Actions running `make check` with `uv sync --locked`.
+Result: `make check` green (ruff, mypy strict on 9 files, 6 tests). Repo created at
+github.com/dianalaplace/reste-a-charge. Pending: push blocked until the gh token gets the
+`workflow` scope; `make hello` waits for ANTHROPIC_API_KEY in `.env`.
+Explain-back: pending.
+Claude mistakes caught: (1) `mypy` rejected an ambiguous TypedDict for messages — fixed with
+explicit `UserMessageParam`/`AssistantMessageParam`. (2) Tests and `python -m` failed with
+`No module named reste_a_charge`: macOS flags uv's editable `.pth` file as hidden and Python
+skips it. Fixed by putting `src` on `PYTHONPATH` in the Makefile and pytest config.
+Weak spots: thinking blocks are not yet carried across tool-use turns (TODO phase 3);
+Haiku cache-read price is an assumption, marked in `pricing.py`.
