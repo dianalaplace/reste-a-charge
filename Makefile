@@ -1,4 +1,8 @@
-.PHONY: setup check test lint types eval-smoke eval serve
+.PHONY: setup check test lint types eval-smoke eval serve hello
+
+# macOS may flag uv's editable-install .pth file as hidden, and Python 3.12 then skips it.
+# Putting src on the path makes every target independent of that file.
+export PYTHONPATH := src
 
 setup:
 	uv sync
@@ -15,6 +19,10 @@ test:
 	uv run pytest -q
 
 check: lint types test
+
+# One real, traced call to the configured model (needs ANTHROPIC_API_KEY in .env)
+hello:
+	uv run python -m reste_a_charge.llm.hello
 
 # Implemented in Phase 5
 eval-smoke:
