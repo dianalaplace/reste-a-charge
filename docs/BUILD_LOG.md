@@ -104,3 +104,13 @@ Result: `domain/quote.py`, `data/rules/secu-optical.json`, libre crown rule, `da
 Claude mistakes caught: none yet.
 Weak spots: Claude wrote both the cases and (next) the calculator under the same assumptions;
 only Diana's sign-off breaks that circularity.
+
+## 2026-12-05 — Phase 2 — Deterministic calculator
+Prompt (summary): continue autonomously; calculator exact to the cent, property tests.
+Decision: `calculator/engine.py`, pure functions, Decimal, ROUND_HALF_UP per line (ASSUMPTION-4).
+Errors are values (`CalculationError` with a code) so the agent can hand off. Each line result
+carries the clause id, the rule ids and human-readable steps (used later by the agent's answer).
+Result: golden 18/18 exact (incl. 1 expected error); hypothesis invariants on 300 random lines:
+amounts ≥ 0, Sécu + insurer ≤ price, RAC = price − Sécu − insurer, cents only, optics ceiling.
+`make check`: mypy 18 files, 36 tests passed.
+Claude mistakes caught: ruff flagged Unicode × and − in f-strings (ambiguous characters); replaced.
