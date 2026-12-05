@@ -18,9 +18,12 @@ class Rule(BaseModel):
     act_type: str = Field(min_length=1)
     basket: Basket
     label: str
-    brss: Amount = Field(ge=0)
+    brss: Amount | None = Field(default=None, ge=0)
+    """Fixed BRSS when the rule sets one; None = read it from the devis (ASSUMPTION-2)."""
     rate_percent: Amount = Field(ge=0, le=100)
     price_cap: Amount | None = Field(default=None, ge=0)
     source_url: HttpUrl
     source_title: str = Field(min_length=1)
     effective_from: date
+    note: str | None = None
+    """Caveats, e.g. which ASSUMPTION-n from docs/OPEN_QUESTIONS.md the rule relies on."""

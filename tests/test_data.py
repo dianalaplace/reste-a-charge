@@ -25,8 +25,9 @@ def test_spot_check_against_pdf() -> None:
     assert sante is not None and isinstance(sante.formula, FullReimbursement)
 
 
-def test_rules_load_and_all_crowns_have_brss_120_or_10() -> None:
+def test_rules_load_with_expected_bases() -> None:
     rules = load_rules()
-    assert len(rules) == 9
-    assert {r.brss for r in rules} == {Decimal("120.00"), Decimal("10.00")}
+    assert len(rules) == 14
+    dental = [r for r in rules if r.category == Category.DENTAL and r.brss is not None]
+    assert {r.brss for r in dental} == {Decimal("120.00"), Decimal("10.00")}
     assert all(r.rate_percent == Decimal("60") for r in rules)

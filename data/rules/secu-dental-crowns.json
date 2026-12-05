@@ -115,5 +115,19 @@
     "source_url": "https://www.ameli.fr/assure/remboursements/rembourse/soins-protheses-dentaires-optique-audition/consultations-soins-protheses-dentaires/protheses-dentaires",
     "source_title": "ameli — Prothèses dentaires (montants au 1er janvier 2026)",
     "effective_from": "2026-01-01"
+  },
+  {
+    "id": "secu.dental.crown.any.libre",
+    "category": "dental",
+    "act_type": "crown_any",
+    "basket": "libre",
+    "label": "Couronne, panier à tarifs libres (tout matériau)",
+    "brss": null,
+    "rate_percent": "60",
+    "price_cap": null,
+    "source_url": "https://www.ameli.fr/assure/remboursements/rembourse/soins-protheses-dentaires-optique-audition/consultations-soins-protheses-dentaires/protheses-dentaires",
+    "source_title": "ameli — Prothèses dentaires: « remboursées à 60 % » (paniers maîtrisé et libre)",
+    "effective_from": "2026-01-01",
+    "note": "BRSS read from the devis (ASSUMPTION-2); no price ceiling in the libre basket."
   }
 ]
