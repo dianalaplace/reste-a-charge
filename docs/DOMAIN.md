@@ -81,8 +81,10 @@ For one act or one optical equipment:
 2. `secu = brss × rate` (60 % for crowns, S1). Rounded to the cent — `TODO(domain)`:
    rounding rule (half up?) is not stated in the sources read so far.
 3. `insurer` from the coverage clause:
-   - **"X % BRSS"** — `TODO(domain)`: does X % *include* the Sécu part (insurer pays
-     X % × BRSS − secu) or come *on top* of it? Read the Alan table's own definition.
+   - **"X % BRSS"** — the total of Sécu + insurer is X % × BRSS, so
+     `insurer = X % × BRSS − secu`. Source: the Alan table's notes, "Les garanties incluent
+     les remboursements de la Sécurité sociale" and "Quand un pourcentage apparaît, il
+     correspond à un pourcentage de la BRSS" (A1, p. 1).
    - **€ forfait** — insurer pays up to the forfait, often per year or per 2 years.
    - **100 % Santé basket** — insurer pays the rest up to the montant max, so RAC = 0 (S1).
 4. Cap: `secu + insurer ≤ price charged`, and for optics the contrat responsable ceilings (S4).
@@ -90,8 +92,9 @@ For one act or one optical equipment:
 
 ### Worked example (to be checked together)
 
-Ceramo-metallic crown on a molar (libre basket), price 800 €, BRSS 120 € (`TODO(domain)`),
-clause "300 % BRSS, Sécu included":
+Ceramo-metallic crown on a **visible** tooth (libre basket), price 800 €, BRSS 120 €
+(`TODO(domain)`), Alan base clause "Prothèses fixes, dents visibles, panier libre: 300 %"
+(A1, p. 5), Sécu included (A1, p. 1):
 
 | Step | Amount |
 | --- | --- |
@@ -100,15 +103,46 @@ clause "300 % BRSS, Sécu included":
 | Insurer: 360 − 72 | 288,00 € |
 | Reste à charge: 800 − 72 − 288 | **440,00 €** |
 
-If "300 %" came on top of the Sécu part, the insurer would pay 360 € and RAC would be 368 €.
-That 72 € difference is exactly why the clause wording matters.
+Had "300 %" come on top of the Sécu part, RAC would be 368 €. The table's notes rule that
+reading out, which is why every clause must be read together with the table's own definitions.
 
 ## Example coverage tables (public)
 
-- Alan MEF 2026 — base: https://www.cgtfinances.fr/IMG/pdf/alan_-_tableau_de_garanties_base.pdf
-- Alan MEF 2026 — option 2: https://www.cgtfinances.fr/IMG/pdf/alan_-_tableau_de_garanties-avec_option2.pdf
+- **A1** Alan MEF 2026 — base: https://www.cgtfinances.fr/IMG/pdf/alan_-_tableau_de_garanties_base.pdf
+  (6 pages; local copy in `data/coverage/sources/`, not committed)
+- **A2** Alan MEF 2026 — option 2: https://www.cgtfinances.fr/IMG/pdf/alan_-_tableau_de_garanties-avec_option2.pdf
+  (`TODO`: not saved yet)
 
-The site refuses automated downloads; Diana saves them to `data/coverage/sources/`.
+### What A1 says for our scope
+
+General notes (p. 1): guarantees **include** the Sécu reimbursement; unless stated otherwise
+they apply **only when the Sécu reimburses part** of the expense; a percentage is a
+percentage of the **BRSS**.
+
+Dental (p. 5):
+
+| Line | Panier maîtrisé | Panier libre |
+| --- | --- | --- |
+| Prosthesis and crowns, panier 100 % Santé | fully reimbursed | — |
+| Fixed prostheses (crowns, bridges), visible teeth | 375 % | 300 % |
+| Fixed prostheses (crowns, bridges), non-visible teeth | 375 % | 250 % |
+| Temporary prostheses | 375 % | 300 % |
+
+`TODO(domain)`: A1 does not define "dents visibles". Which teeth count as visible?
+
+Optics (p. 4), per equipment (2 lenses + frame), Sécu included:
+
+| Lenses | 100 % Santé | Hors 100 % Santé |
+| --- | --- | --- |
+| Simple lenses and frame | fully reimbursed | 170 € incl. 50 € frame |
+| Complex single-vision | fully reimbursed | 270 € incl. 50 € frame |
+| Complex multifocal | fully reimbursed | 350 € incl. 50 € frame |
+| Very complex and frame | fully reimbursed | 450 € incl. 50 € frame |
+
+A1 defines simple / complex / very complex lenses by correction (sphere, cylinder).
+`TODO(domain)`: an equipment with one simple and one complex lens — which line applies?
+Renewal (p. 4): one equipment every 2 years from the last purchase (1 year under 16);
+one pair per year if sight changes. Separate purchases of the same equipment add up to the cap.
 
 ## Supporting documents by case
 
@@ -120,8 +154,10 @@ The site refuses automated downloads; Diana saves them to `data/coverage/sources
 
 ## Open questions for Diana
 
-1. "% BRSS" in the Alan table: Sécu included or on top? (blocks every dental golden case)
+1. ~~"% BRSS": Sécu included or on top?~~ Resolved by A1 p. 1: included.
 2. BRSS for a crown in the libre basket (e.g. ceramo-metallic on a molar): 120 €?
 3. Sécu rate for glasses: 60 %? (S7)
 4. Rounding rule for the Sécu part.
 5. 515 € vs 500 € for the first 100 % Santé crown row.
+6. Which teeth are "dents visibles" in A1?
+7. Mixed equipment (one simple + one complex lens): which A1 line applies?
