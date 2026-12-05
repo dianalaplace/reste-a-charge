@@ -114,3 +114,20 @@ Result: golden 18/18 exact (incl. 1 expected error); hypothesis invariants on 30
 amounts ≥ 0, Sécu + insurer ≤ price, RAC = price − Sécu − insurer, cents only, optics ceiling.
 `make check`: mypy 18 files, 36 tests passed.
 Claude mistakes caught: ruff flagged Unicode × and − in f-strings (ambiguous characters); replaced.
+
+## 2026-12-05 — Phase 3 — Agent: Gemini provider, tools, loop, guard, CLI, API
+Prompt (summary): continue autonomously; agent on Gemini (free tier), questions at the end.
+Decision: ADR 0002 (Gemini default, Claude kept). Own loop (ADR 0001), max 8 steps then forced
+handoff. Tools without arguments the model must invent: read_quote, compute_reimbursement,
+check_documents, handoff_to_human(reason). Playbook versioned in `agent/playbook.md`.
+Non-negotiable 2 enforced in code: `agent/guard.py` extracts every euro amount from the draft
+answer; any amount not in a compute_reimbursement output sends the draft back to the model.
+Result: CLI (`make chat CASE=D08`), Flask API (`make serve`), 9 scripted tests with FakeLLM
+(happy path, invented amount rejected, amount before computation rejected, calculation error →
+handoff, unknown tool, max steps, French number formats, API + trace, Gemini mapping).
+`make check`: mypy 28 files, 45 tests passed.
+Not verified: no real Gemini call yet (needs GEMINI_API_KEY); the 10 manual scenarios of the
+Phase 3 exit criteria are still to run.
+Claude mistakes caught: (1) an f-string regex `rf"\d{1,3}"` would have been formatted as a
+tuple — caught before running, rewritten with concatenation; (2) literal no-break spaces in a
+regex flagged by ruff.

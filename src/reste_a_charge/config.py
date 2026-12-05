@@ -20,8 +20,8 @@ def load_settings() -> Settings:
     """Load settings from environment variables, reading .env if present."""
     load_dotenv()
     return Settings(
-        llm_provider=os.getenv("LLM_PROVIDER", "anthropic"),
-        agent_model=os.getenv("AGENT_MODEL", "claude-sonnet-5-5"),
+        llm_provider=os.getenv("LLM_PROVIDER", "gemini"),
+        agent_model=os.getenv("AGENT_MODEL", "gemini-2.5-flash"),
         simulator_model=os.getenv("SIMULATOR_MODEL", "claude-haiku-5-5"),
         judge_model=os.getenv("JUDGE_MODEL", "claude-opus-5-5"),
         traces_dir=Path(os.getenv("TRACES_DIR", "traces")),
