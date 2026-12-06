@@ -8,7 +8,7 @@ On 2026-12-06 each assumption was checked against public sources (official first
 ameli, Légifrance, service-public; then insurer documents and comparison sites).
 The "Decision" column is the most likely correct value given that evidence.
 **No value in the data had to change**: every assumption was either confirmed or remains the
-best-supported reading. Status stays "pending Diana's sign-off".
+best-supported reading. Decisions and golden cases signed off by Diana on 2026-12-06.
 
 Confidence: **high** = stated by an official source; **medium** = consistent across several
 non-official sources or implied by official wording; **low** = convention, no source found.

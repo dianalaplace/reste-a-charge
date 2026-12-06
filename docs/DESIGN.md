@@ -85,7 +85,7 @@ member question ─▶ agent loop (agent/loop.py) ──▶ LLMClient (llm/) ─
 - The live bench is 10 scenarios, not a simulated-member bench; free-tier quotas limit
   how many runs fit in a day.
 - Renewal periods and annual ceilings need claim history and are not checked.
-- Domain rules are sourced but not yet signed off by the owner.
+- Domain rules and golden cases are sourced and signed off by the owner.
 
 ## Next steps
 

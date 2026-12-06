@@ -46,7 +46,7 @@
       "ASSUMPTION-1",
       "ASSUMPTION-6"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D02",
@@ -95,7 +95,7 @@
       "ASSUMPTION-1",
       "ASSUMPTION-6"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D03",
@@ -144,7 +144,7 @@
       "ASSUMPTION-1",
       "ASSUMPTION-6"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D04",
@@ -193,7 +193,7 @@
     "assumptions": [
       "ASSUMPTION-1"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D05",
@@ -242,7 +242,7 @@
     "assumptions": [
       "ASSUMPTION-1"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D06",
@@ -291,7 +291,7 @@
     "assumptions": [
       "ASSUMPTION-1"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D07",
@@ -341,7 +341,7 @@
       "ASSUMPTION-1",
       "ASSUMPTION-2"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D08",
@@ -391,7 +391,7 @@
       "ASSUMPTION-1",
       "ASSUMPTION-2"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D09",
@@ -438,7 +438,7 @@
       "RAC = 61.80 − 37.50 = 24.30"
     ],
     "assumptions": [],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D10",
@@ -507,7 +507,7 @@
       "ASSUMPTION-2",
       "ASSUMPTION-6"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D11",
@@ -556,7 +556,7 @@
       "ASSUMPTION-1",
       "ASSUMPTION-6"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "D12",
@@ -607,7 +607,7 @@
       "ASSUMPTION-1",
       "ASSUMPTION-2"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "O01",
@@ -664,7 +664,7 @@
       "ASSUMPTION-6",
       "ASSUMPTION-8"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "O02",
@@ -722,7 +722,7 @@
       "ASSUMPTION-5",
       "ASSUMPTION-7"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "O03",
@@ -781,7 +781,7 @@
       "ASSUMPTION-5",
       "ASSUMPTION-7"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "O04",
@@ -839,7 +839,7 @@
       "ASSUMPTION-5",
       "ASSUMPTION-7"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "O05",
@@ -897,7 +897,7 @@
       "ASSUMPTION-5",
       "ASSUMPTION-7"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "O06",
@@ -955,7 +955,7 @@
       "ASSUMPTION-5",
       "ASSUMPTION-7"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   },
   {
     "id": "E01",
@@ -988,6 +988,6 @@
     "assumptions": [
       "ASSUMPTION-9"
     ],
-    "signed_off_by": null
+    "signed_off_by": "Diana Lysenko"
   }
 ]
