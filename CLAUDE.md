@@ -64,14 +64,15 @@ Diana must be able to explain every file in an interview. So you teach as you bu
 6. **Not affiliated with Alan.** Public coverage tables are used as example data; README says so.
    Never use Alan's logo or branding in the UI.
 7. **Provider-agnostic LLM layer.** All model calls go through `src/reste_a_charge/llm/`.
-   Claude is the default; the interface must allow another provider (e.g. Mistral) later.
+   Gemini is the default since ADR 0002 (free tier); Claude is supported through the same
+   interface, and another provider (e.g. Mistral) can be added.
 8. Secrets only in `.env` (never committed). `.env.example` lists the variables.
 9. Every LLM call is traced (JSONL in `traces/`): prompt, tool calls, outputs, latency, tokens, cost.
 
 ## Stack (mirrors Alan's public stack — see docs/STACK.md)
 
 Python 3.12 · uv · Flask · Pydantic v2 · SQLAlchemy 2 + PostgreSQL (SQLite allowed for
-local dev and tests) · Anthropic SDK · pytest + hypothesis · ruff · mypy (strict on
+local dev and tests) · Gemini (google-genai) + Anthropic SDKs · pytest + hypothesis · ruff · mypy (strict on
 `src/`) · GitHub Actions · React + TypeScript (Vite) for the small UI in `web/`.
 No LangChain / LangGraph: we write our own orchestration loop (ADR 0001).
 
