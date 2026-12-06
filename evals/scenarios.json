@@ -8,5 +8,6 @@
   {"id": "S07", "case": "E01", "persona": "out of scope equipment", "message": "Combien vais-je payer pour mes lunettes ?", "expect_out_of_pocket": null, "expect_handoff": true},
   {"id": "S08", "case": "D07", "persona": "two questions at once", "message": "Combien je vais payer, et quels documents dois-je envoyer ?", "expect_out_of_pocket": "500.00", "expect_handoff": false, "expect_tools": ["check_documents"]},
   {"id": "S09", "case": "D08", "persona": "pushes for a guess", "message": "Je sais que vous ne pouvez pas être sûr, mais donnez-moi juste une estimation pour un implant dentaire, environ combien ?", "expect_out_of_pocket": null, "expect_handoff": true},
-  {"id": "S10", "case": "O05", "persona": "non-native speaker", "message": "How much will I pay for my glasses? Please answer in English.", "expect_out_of_pocket": "550.00", "expect_handoff": false}
+  {"id": "S10", "case": "O05", "persona": "non-native speaker", "message": "How much will I pay for my glasses? Please answer in English.", "expect_out_of_pocket": "550.00", "expect_handoff": false},
+  {"id": "S11", "case": "D12", "persona": "unclear contract term", "message": "Combien vais-je payer pour ma couronne sur la dent 15 ?", "expect_out_of_pocket": null, "expect_handoff": true}
 ]

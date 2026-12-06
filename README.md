@@ -72,7 +72,10 @@ Key decisions (details in [docs/DESIGN.md](docs/DESIGN.md) and [docs/adr/](docs/
 2. **A guard, not a prompt.** After each answer, every euro amount is checked against the
    calculator outputs of the conversation. An unsupported amount never reaches the member.
 3. **Never guess.** No clause, a calculation error (e.g. lenses of two classes), a request
-   for an estimate, or too many steps → `handoff_to_human` with a reason.
+   for an estimate, or too many steps → `handoff_to_human` with a reason. When the amount
+   depends on a contract term the table leaves undefined (is a second premolar a "visible"
+   tooth?), no amount is shown at all and the case goes to a human
+   ([ADR 0003](docs/adr/0003-unclear-contract-terms-go-to-a-human.md)).
 4. **Our own loop, no framework** ([ADR 0001](docs/adr/0001-own-orchestration.md)): about
    150 lines, tested with a scripted fake LLM.
 5. **Provider-agnostic** ([ADR 0002](docs/adr/0002-gemini-default-provider.md)): Gemini by

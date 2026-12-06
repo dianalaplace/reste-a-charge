@@ -199,3 +199,14 @@ Finding: no golden case discriminated between the readings, so a calculator usin
 reading would have passed. Added D12 (libre crown on tooth 15) and raised O03 lenses to 125 €.
 Result: mutation check — positions 1–4 fails D05, D06, D12; a fixed frame/lens split fails O03.
 `make check`: 54 tests passed. Golden set: 18 cases + 1 expected error, sign-off next.
+
+## 2026-12-06 — Unclear contract term → human (ADR 0003)
+Prompt (summary): when we do not understand the contract, send the member to support.
+Decision: ADR 0003, option C (handoff, no amount), chosen by Diana over a range or the
+documented assumption. Enforced in code: `calculator/open_readings.py` flags lines whose money
+depends on an open reading (crown on a 2nd premolar where visible/non-visible clauses differ);
+`compute_reimbursement` then returns `contract_term_unclear` with no amount; the loop marks the
+conversation handed off even if the model forgets. Playbook → version 3. Calculator unchanged.
+Result: tests for the rule (D12 flagged; D05, D06, D08, D07, D01, O03 not), for the tool (no €
+in the output), for the forced handoff, and for a guessed 340 € being blocked. New live
+scenario S11 (D12, expect handoff) — to be run by Diana with her Gemini key.

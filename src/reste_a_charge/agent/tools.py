@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 
 from reste_a_charge.agent.guard import euro_amounts
-from reste_a_charge.calculator import CalculationError, Reimbursement, compute
+from reste_a_charge.calculator import CalculationError, Reimbursement, compute, open_readings
 from reste_a_charge.domain import (
     CoverageTable,
     DentalLine,
@@ -33,6 +33,8 @@ class AgentContext:
     # Euro limits of the clauses applied, as returned with the computation; citable.
     clause_amounts: frozenset[Decimal] = frozenset()
     handoff_reason: str | None = None
+    # Set when a computation cannot be given to the member; the loop enforces the handoff.
+    required_handoff: str | None = None
 
 
 @dataclass(frozen=True)
@@ -104,8 +106,20 @@ def describe_line(line: DentalLine | GlassesLine) -> str:
 
 
 def compute_reimbursement(ctx: AgentContext, _: JsonObject) -> ToolOutput:
+    unclear = open_readings(ctx.quote, ctx.table)
+    if unclear:
+        # ADR 0003: an amount that depends on an unclear contract term is not shown at all,
+        # so the model has no figure to give and the euro guard blocks any it invents.
+        ctx.required_handoff = "contract_term_unclear"
+        reasons = " ".join(r.reason for r in unclear)
+        return _error(
+            "contract_term_unclear",
+            f"{reasons} Give no amount. Tell the member the contract wording must be checked "
+            "by an advisor.",
+        )
     result = compute(ctx.quote, ctx.table, ctx.rules)
     if isinstance(result, CalculationError):
+        ctx.required_handoff = result.code
         return _error(result.code, result.message)
     already = bool(ctx.computations)
     ctx.computations.append(result)

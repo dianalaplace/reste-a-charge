@@ -137,6 +137,60 @@ def test_second_computation_says_it_is_unchanged() -> None:
     assert isinstance(second, ToolResultBlock) and "no need to call again" in second.content
 
 
+UNCLEAR_ANSWER = (
+    "Votre contrat ne précise pas si la dent 15 compte comme une dent visible. "
+    "Un conseiller va vérifier et revenir vers vous."
+)
+
+
+def test_unclear_contract_term_shows_no_amount_and_hands_off() -> None:
+    # ADR 0003, golden D12: libre crown on a 2nd premolar, 300 % or 250 % depending on reading.
+    llm = FakeLLM(
+        [
+            tool_call("compute_reimbursement"),
+            tool_call("handoff_to_human", {"reason": "contract_term_unclear"}, call_id="c2"),
+            text_response(UNCLEAR_ANSWER),
+        ]
+    )
+    conversation = new_conversation(golden_quote("D12"))
+    turn = run_turn(llm, conversation, "Combien je vais payer ?")
+    result = conversation.messages[2].content[0]
+    assert isinstance(result, ToolResultBlock) and result.is_error
+    assert "contract_term_unclear" in result.content and "€" not in result.content
+    assert conversation.ctx.computations == []
+    assert turn.handed_off and turn.handoff_reason == "contract_term_unclear"
+
+
+def test_unclear_term_is_handed_off_even_if_the_model_forgets() -> None:
+    llm = FakeLLM([tool_call("compute_reimbursement"), text_response(UNCLEAR_ANSWER)])
+    turn = run_turn(llm, new_conversation(golden_quote("D12")), "Combien ?")
+    assert turn.answer == UNCLEAR_ANSWER
+    assert turn.handed_off and turn.handoff_reason == "contract_term_unclear"
+
+
+def test_unclear_term_amount_guessed_by_the_model_is_blocked() -> None:
+    # 340,00 € is what the calculator would give under ASSUMPTION-1; it was never shown.
+    llm = FakeLLM(
+        [
+            tool_call("compute_reimbursement"),
+            text_response("Vous paierez 340,00 €."),
+            text_response(UNCLEAR_ANSWER),
+        ]
+    )
+    turn = run_turn(llm, new_conversation(golden_quote("D12")), "Combien ?")
+    assert turn.answer == UNCLEAR_ANSWER and turn.handed_off
+    feedback = llm.calls[2][-1].content[0].model_dump()["text"]
+    assert "340.00 €" in feedback
+
+
+def test_same_tooth_in_maitrise_basket_is_answered_normally() -> None:
+    # D05: 2nd premolar, but 375 % for visible and non-visible teeth: no handoff needed.
+    answer = "Votre reste à charge est de 90,00 € [mef26-base.dental.fixed-visible.maitrise]."
+    llm = FakeLLM([tool_call("compute_reimbursement"), text_response(answer)])
+    turn = run_turn(llm, new_conversation(golden_quote("D05")), "Combien ?")
+    assert turn.answer == answer and not turn.handed_off
+
+
 def test_euro_parser_handles_french_formats() -> None:
     text = "1 315,00 € puis 440,00 €, 72 euros, €12.5, mais pas 300 %"
     assert euro_amounts(text) == [Decimal(x) for x in ("1315.00", "440.00", "72.00", "12.50")]
