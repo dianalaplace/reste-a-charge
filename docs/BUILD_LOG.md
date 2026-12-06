@@ -155,3 +155,16 @@ a second compute_reimbursement call returns a note that nothing changed. Playboo
 Result: `make check` 47 tests. Real rerun on gemini-3.5-flash-lite: 10/10, no internal ids and
 no dot-formatted amounts in answers; double computation down from 3 to 2 scenarios (one run
 each, so not a measured improvement). Report: `evals/reports/scenarios-20261205T230746.json`.
+
+## 2026-12-06 — Assumptions checked against public sources
+
+- **Prompt (Diana):** look at open sources and choose the most likely correct value for every
+  assumption instead of waiting for answers.
+- **Done:** searched ameli, Légifrance (R871-2), service-public, DREES, Alan's public guides and
+  insurer tables. Results in `docs/OPEN_QUESTIONS.md` (decision, confidence, evidence, E1–E12).
+- **Outcome:** no data value changed. Confirmed by official sources: Sécu 60 % for glasses and
+  prostheses, 515 € ceiling (2025 + 3 %), 100 % Santé reading. Medium: dents visibles = 1–5,
+  frame as sub-limit of the equipment cap (same structure as R871-2), class B 0,05 €.
+  Low: rounding convention (no source exists publicly).
+- **Caught:** some comparison sites still quote 70 % for prostheses (pre-2023 rate) and
+  500 € (pre-2026 ceiling); the official pages win.
