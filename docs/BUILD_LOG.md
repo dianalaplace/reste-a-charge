@@ -155,3 +155,47 @@ a second compute_reimbursement call returns a note that nothing changed. Playboo
 Result: `make check` 47 tests. Real rerun on gemini-3.5-flash-lite: 10/10, no internal ids and
 no dot-formatted amounts in answers; double computation down from 3 to 2 scenarios (one run
 each, so not a measured improvement). Report: `evals/reports/scenarios-20261205T230746.json`.
+
+## 2026-12-06 — Assumptions checked against public sources
+
+- **Prompt (Diana):** look at open sources and choose the most likely correct value for every
+  assumption instead of waiting for answers.
+- **Done:** searched ameli, Légifrance (R871-2), service-public, DREES, Alan's public guides and
+  insurer tables. Results in `docs/OPEN_QUESTIONS.md` (decision, confidence, evidence, E1–E12).
+- **Outcome:** no data value changed. Confirmed by official sources: Sécu 60 % for glasses and
+  prostheses, 515 € ceiling (2025 + 3 %), 100 % Santé reading. Medium: dents visibles = 1–5,
+  frame as sub-limit of the equipment cap (same structure as R871-2), class B 0,05 €.
+  Low: rounding convention (no source exists publicly).
+- **Caught:** some comparison sites still quote 70 % for prostheses (pre-2023 rate) and
+  500 € (pre-2026 ceiling); the official pages win.
+
+## 2026-12-06 — pass^4, Gemini prices, guard fix, README, DESIGN
+
+- **Prompt (Diana):** finish what is needed to attach the project to the application.
+- **pass^k:** `make scenarios TRIALS=4` repeats the 10 scenarios and reports pass^k,
+  tokens and cost per conversation (prices in `llm/pricing.py`, Gemini added with source).
+- **Run 1** (`scenarios-20261206T154347`): 39/40, pass^4 = 0.9. S10 trial 4: correct answer
+  quoting the clause limit "450 € dont 50 € de monture" was blocked twice by the guard, then
+  the model handed off. The guard fired 12 times in 40 conversations.
+- **Fix:** the guard accepts the euro limits of the clauses the calculator applied
+  (`AgentContext.clause_amounts`); still rejects limits of other clauses (test).
+- **Run 2** (`scenarios-20261206T155235`): 40/40, pass^4 = 1.0, 0 guard interventions,
+  8/8 handoffs, 0/32 false handoffs, median 3.3 s and $0.0013 per conversation (paid-tier).
+- **Docs:** README rewritten in English with results; `docs/DESIGN.md`; `docs/DEMO_SCRIPT.md`.
+- **Weak:** 10 scenarios is small; same model as in development (no held-out scenarios).
+
+## 2026-12-06 — Repo tidy before applying
+Prompt (summary): put the repo in order for reviewers.
+Decision: keep the public repo about the work itself. Interview-preparation notes
+(defense notes, mock-interview prompt, Russian start note) moved out of the repo; the build
+prompts stay as evidence. The claim about Alan's AI Supervisors now links to Alan's own blog post.
+Result: no dead links; `make check` green.
+
+## 2026-12-06 — Golden review: decisions on open readings, two cases that test them
+Prompt (summary): Diana reviewed ASSUMPTION-1, -4 and -5 with the table (A1) and other
+insurers' wording, and agreed with the proposals.
+Decision: keep all three readings (see OPEN_QUESTIONS.md, with the legal argument).
+Finding: no golden case discriminated between the readings, so a calculator using the other
+reading would have passed. Added D12 (libre crown on tooth 15) and raised O03 lenses to 125 €.
+Result: mutation check — positions 1–4 fails D05, D06, D12; a fixed frame/lens split fails O03.
+`make check`: 54 tests passed. Golden set: 18 cases + 1 expected error, sign-off next.

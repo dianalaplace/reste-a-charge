@@ -5,6 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 
+from reste_a_charge.agent.guard import euro_amounts
 from reste_a_charge.calculator import CalculationError, Reimbursement, compute
 from reste_a_charge.domain import (
     CoverageTable,
@@ -29,6 +30,8 @@ class AgentContext:
     table: CoverageTable
     rules: list[Rule]
     computations: list[Reimbursement] = field(default_factory=list)
+    # Euro limits of the clauses applied, as returned with the computation; citable.
+    clause_amounts: frozenset[Decimal] = frozenset()
     handoff_reason: str | None = None
 
 
@@ -110,6 +113,9 @@ def compute_reimbursement(ctx: AgentContext, _: JsonObject) -> ToolOutput:
     lines: list[JsonObject] = []
     for line in result.lines:
         clause = ctx.table.get(line.clause_id)
+        if clause:
+            shown = f"{clause.label_fr} {_describe(clause.formula)}"
+            ctx.clause_amounts = ctx.clause_amounts | frozenset(euro_amounts(shown))
         lines.append(
             {
                 "line": describe_line(by_id[line.line_id]),

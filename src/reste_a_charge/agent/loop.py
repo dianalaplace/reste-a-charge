@@ -61,7 +61,9 @@ def run_turn(llm: LLMClient, conversation: Conversation, user_text: str) -> Turn
             continue
 
         answer = response.text.strip()
-        bad = unsupported_amounts(answer, conversation.ctx.computations)
+        bad = unsupported_amounts(
+            answer, conversation.ctx.computations, conversation.ctx.clause_amounts
+        )
         if bad:
             # Non-negotiable 2: no euro figure the calculator did not produce reaches the member.
             listed = ", ".join(f"{a} €" for a in bad)

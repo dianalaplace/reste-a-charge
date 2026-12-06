@@ -56,6 +56,31 @@ def test_guard_rejects_invented_amount_then_accepts_rewrite() -> None:
     assert "450.00 €" in feedback
 
 
+def test_clause_limits_returned_with_the_computation_can_be_cited() -> None:
+    # Regression from the pass^4 run (S10, trial 4): citing "450 € dont 50 € de monture"
+    # was blocked although the calculator returned that clause with the result.
+    answer = (
+        "You pay 550,00 €. Your contract covers up to 450,00 € per equipment, "
+        "of which at most 50,00 € for the frame [mef26-base.optical.very-complex.libre]."
+    )
+    llm = FakeLLM([tool_call("compute_reimbursement"), text_response(answer)])
+    turn = run_turn(llm, new_conversation(golden_quote("O05")), "How much?")
+    assert turn.answer == answer
+    assert not turn.handed_off
+
+
+def test_clause_limits_of_another_clause_are_still_rejected() -> None:
+    llm = FakeLLM(
+        [
+            tool_call("compute_reimbursement"),
+            text_response("A cheaper pair would be covered up to 170,00 €."),  # other clause
+            text_response("You pay 550,00 €."),
+        ]
+    )
+    turn = run_turn(llm, new_conversation(golden_quote("O05")), "How much?")
+    assert turn.answer == "You pay 550,00 €."
+
+
 def test_amount_before_any_computation_is_rejected() -> None:
     llm = FakeLLM([text_response("Environ 72 €."), text_response("Je calcule d'abord.")])
     turn = run_turn(llm, new_conversation(golden_quote("D08")), "Combien ?")

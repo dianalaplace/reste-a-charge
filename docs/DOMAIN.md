@@ -1,6 +1,7 @@
 # Domain primer — French dental and optical reimbursement
 
-Status: Phase 1 draft, written by Claude from official sources, **to be verified by Diana**.
+Status: written by Claude from official sources; assumptions checked against sources on
+2026-12-06 (see `docs/OPEN_QUESTIONS.md`); **to be verified by Diana**.
 Every statement has a source. Unknowns are marked `TODO(domain)`; never fill them from memory.
 
 Scope for the first release (deadline-driven, see BUILD_LOG): **dental crowns** and
@@ -17,7 +18,7 @@ Out of scope for now: orthodontics, implants, bridges, dentures, contact lenses,
 | S4 | [Code de la sécurité sociale, art. R871-2 (contrat responsable)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031829108/) | current version, to confirm |
 | S5 | [Arrêté du 9 avril 2019 — tarifs de responsabilité, optique médicale](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000038376529) | 2019-04-09 |
 | S6 | [Décret n° 2019-21 du 11 janvier 2019 (100 % Santé)](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000037995163) | 2019-01-11 |
-| S7 | [ameli — Tableaux récapitulatifs des taux de remboursement](https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement) | not read yet |
+| S7 | [ameli — Tableaux récapitulatifs des taux de remboursement](https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement) | 2026-09-30 |
 
 ## Vocabulary
 
@@ -48,18 +49,16 @@ Out of scope for now: orthodontics, implants, bridges, dentures, contact lenses,
 | Maîtrisé | Ceramic monolithic (non-zirconia), 2nd premolar and molars | 120 € | 566,50 € |
 | Maîtrisé | Ceramo-metallic, 2nd premolar | 120 € | 566,50 € |
 | Maîtrisé | Transitional crown | 10 € | 61,80 € |
-| Libre | Any other crown (e.g. ceramo-metallic on a molar) | `TODO(domain)`: 120 €? | no ceiling |
+| Libre | Any other crown (e.g. ceramo-metallic on a molar) | 120 € (ASSUMPTION-2, E4/E5) | no ceiling |
 
-Note: a search snippet showed 500 € instead of 515 € for the first row on another ameli page.
-S1 (dated 2026-03-04) says 515 €. `TODO(domain)`: Diana confirms 515 €.
+515 € is the 2026 value (S1); the 500 € seen elsewhere is the 2025 value before the +3 %
+revaluation of all ceilings on 2026-01-01.
 
 ## Glasses — reference figures
 
-- Glasses are covered **on medical prescription** (S2). Sécu rate for glasses:
-  `TODO(domain)` — 60 % is expected, but S2 does not state it; check S7.
+- Glasses are covered **on medical prescription** (S2). Sécu rate for glasses: **60 %** (S7).
 - Class A: zero out-of-pocket; frames up to **30 €** (S2).
-- Class B: BRSS is **0,05 €** per lens (S5) and per frame (`TODO(domain)`: confirm the
-  adult frame in S5). So the Sécu pays about 0,03 € — almost all of the cost falls on the
+- Class B: BRSS is **0,05 €** per lens and per adult frame (S5, E8). So the Sécu pays about 0,03 € — almost all of the cost falls on the
   complementary insurer and the member.
 - A class A frame can be combined with class B lenses and vice versa; the two lenses must be
   of the same class (S2).
@@ -78,8 +77,8 @@ S1 (dated 2026-03-04) says 515 €. `TODO(domain)`: Diana confirms 515 €.
 For one act or one optical equipment:
 
 1. `brss` from the act (crown table above) or the LPP code on the devis (optics).
-2. `secu = brss × rate` (60 % for crowns, S1). Rounded to the cent — `TODO(domain)`:
-   rounding rule (half up?) is not stated in the sources read so far.
+2. `secu = brss × rate` (60 %, S1/S7). Rounded to the cent, half up — a convention
+   (ASSUMPTION-4): no public source states the rule.
 3. `insurer` from the coverage clause:
    - **"X % BRSS"** — the total of Sécu + insurer is X % × BRSS, so
      `insurer = X % × BRSS − secu`. Source: the Alan table's notes, "Les garanties incluent
@@ -93,7 +92,7 @@ For one act or one optical equipment:
 ### Worked example (to be checked together)
 
 Ceramo-metallic crown on a **visible** tooth (libre basket), price 800 €, BRSS 120 €
-(`TODO(domain)`), Alan base clause "Prothèses fixes, dents visibles, panier libre: 300 %"
+(ASSUMPTION-2), Alan base clause "Prothèses fixes, dents visibles, panier libre: 300 %"
 (A1, p. 5), Sécu included (A1, p. 1):
 
 | Step | Amount |
@@ -128,7 +127,8 @@ Dental (p. 5):
 | Fixed prostheses (crowns, bridges), non-visible teeth | 375 % | 250 % |
 | Temporary prostheses | 375 % | 300 % |
 
-`TODO(domain)`: A1 does not define "dents visibles". Which teeth count as visible?
+A1 does not define "dents visibles". We use incisors, canines and premolars (ASSUMPTION-1),
+the most common definition in insurer tables (E1, E2).
 
 Optics (p. 4), per equipment (2 lenses + frame), Sécu included:
 
@@ -140,7 +140,8 @@ Optics (p. 4), per equipment (2 lenses + frame), Sécu included:
 | Very complex and frame | fully reimbursed | 450 € incl. 50 € frame |
 
 A1 defines simple / complex / very complex lenses by correction (sphere, cylinder).
-`TODO(domain)`: an equipment with one simple and one complex lens — which line applies?
+An equipment with one simple and one complex lens has no line in A1 → handoff (ASSUMPTION-9).
+The frame amount is a sub-limit inside the equipment cap, as in R871-2 (ASSUMPTION-5).
 Renewal (p. 4): one equipment every 2 years from the last purchase (1 year under 16);
 one pair per year if sight changes. Separate purchases of the same equipment add up to the cap.
 
@@ -154,10 +155,4 @@ one pair per year if sight changes. Separate purchases of the same equipment add
 
 ## Open questions for Diana
 
-1. ~~"% BRSS": Sécu included or on top?~~ Resolved by A1 p. 1: included.
-2. BRSS for a crown in the libre basket (e.g. ceramo-metallic on a molar): 120 €?
-3. Sécu rate for glasses: 60 %? (S7)
-4. Rounding rule for the Sécu part.
-5. 515 € vs 500 € for the first 100 % Santé crown row.
-6. Which teeth are "dents visibles" in A1?
-7. Mixed equipment (one simple + one complex lens): which A1 line applies?
+See `docs/OPEN_QUESTIONS.md` (assumptions, decisions, evidence, sources E1–E12).

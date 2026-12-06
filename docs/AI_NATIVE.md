@@ -15,7 +15,8 @@ That is not a shortcut: it is the method, and it is documented so a reviewer can
 | Decides trade-offs (ADRs) | Drafts ADRs with options |
 
 This mirrors how Alan runs its own agents: domain experts (AI Supervisors) configure,
-evaluate and steer them; engineers build the platform.
+evaluate and steer them; engineers build the platform
+([Alan blog: Meet the people behind our AI agents](https://alan.com/en/blog/discover-alan/a/meet-the-people-behind-our-ai-agents)).
 
 ## The loop (also in CLAUDE.md)
 
