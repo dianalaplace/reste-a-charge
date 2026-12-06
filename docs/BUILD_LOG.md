@@ -168,3 +168,18 @@ each, so not a measured improvement). Report: `evals/reports/scenarios-20261205T
   Low: rounding convention (no source exists publicly).
 - **Caught:** some comparison sites still quote 70 % for prostheses (pre-2023 rate) and
   500 € (pre-2026 ceiling); the official pages win.
+
+## 2026-12-06 — pass^4, Gemini prices, guard fix, README, DESIGN
+
+- **Prompt (Diana):** finish what is needed to attach the project to the application.
+- **pass^k:** `make scenarios TRIALS=4` repeats the 10 scenarios and reports pass^k,
+  tokens and cost per conversation (prices in `llm/pricing.py`, Gemini added with source).
+- **Run 1** (`scenarios-20261206T154347`): 39/40, pass^4 = 0.9. S10 trial 4: correct answer
+  quoting the clause limit "450 € dont 50 € de monture" was blocked twice by the guard, then
+  the model handed off. The guard fired 12 times in 40 conversations.
+- **Fix:** the guard accepts the euro limits of the clauses the calculator applied
+  (`AgentContext.clause_amounts`); still rejects limits of other clauses (test).
+- **Run 2** (`scenarios-20261206T155235`): 40/40, pass^4 = 1.0, 0 guard interventions,
+  8/8 handoffs, 0/32 false handoffs, median 3.3 s and $0.0013 per conversation (paid-tier).
+- **Docs:** README rewritten in English with results; `docs/DESIGN.md`; `docs/DEMO_SCRIPT.md`.
+- **Weak:** 10 scenarios is small; same model as in development (no held-out scenarios).
