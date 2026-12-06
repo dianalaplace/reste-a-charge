@@ -35,11 +35,11 @@ and must not pick the reading. That is what this project is about.
 | --- | --- |
 | Calculator vs hand-computed golden cases | **19/19 exact to the cent**, signed off by the owner |
 | Calculator property tests (hypothesis) | 300 examples per property, e.g. Sécu + insurer + RAC = price |
-| Live agent, 10 scenarios × 4 runs | **40/40** runs pass |
+| Live agent, 11 scenarios × 4 runs | **44/44** runs pass |
 | **pass^4** (scenario passes in all 4 runs) | **1.0** (was 0.9 before the guard fix below) |
 | Unsupported euro amounts shown to the member | **0** |
-| Handoff when it should / when it should not | **8/8** / **0/32** false handoffs |
-| Per conversation (median) | 3.3 s · 2 425 input + 174 output tokens · $0.0013 at paid-tier prices ($0 on the free tier) |
+| Handoff when it should / when it should not | **12/12** / **0/32** false handoffs (incl. the unclear contract term, S11) |
+| Per conversation (median) | 2.7 s · 3 053 input + 152 output tokens · $0.0013 at paid-tier prices ($0 on the free tier) |
 
 Model: `gemini-3.5-flash-lite` (free tier). Each run is checked by code, not by an LLM judge:
 no euro amount outside the calculator output, expected reste à charge present, handoff as
@@ -104,7 +104,7 @@ make serve                # Flask API on :5000
 - Dental crowns (100 % Santé, maîtrisé, libre) and glasses (frame + 2 lenses, class A/B),
   adults, one public coverage table (2026).
 - Quotes are structured JSON; reading a PDF or photo devis is the next step.
-- 10 live scenarios is a small bench; free-tier quotas cap how many runs fit in a day.
+- 11 live scenarios is a small bench; free-tier quotas cap how many runs fit in a day.
 - Renewal periods and annual ceilings need claim history and are not checked.
 - Domain rules are sourced; three assumptions are medium/low confidence and listed openly.
 

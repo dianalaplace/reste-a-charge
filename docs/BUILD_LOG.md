@@ -210,3 +210,11 @@ conversation handed off even if the model forgets. Playbook → version 3. Calcu
 Result: tests for the rule (D12 flagged; D05, D06, D08, D07, D01, O03 not), for the tool (no €
 in the output), for the forced handoff, and for a guessed 340 € being blocked. New live
 scenario S11 (D12, expect handoff) — to be run by Diana with her Gemini key.
+
+## 2026-12-06 — Live run with S11 (ADR 0003)
+Run on Diana's machine, `make scenarios TRIALS=4`, gemini-3.5-flash-lite.
+Result: 44/44 runs, pass^4 = 1.0. Handoff 12/12 when expected (S07, S09, S11), 0/32 false
+handoffs, no guard intervention. S11 answers name the unclear term (is tooth 15 visible?) and
+give no amount. Median 2.7 s, 3 053 input + 152 output tokens, $0.0013 at paid-tier prices.
+A first attempt stopped at trial 3 on a DNS error on the machine (network, not the agent);
+re-run from scratch. Report: `evals/reports/scenarios-20261206T173255.json`.

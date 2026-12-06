@@ -72,8 +72,9 @@ member question ─▶ agent loop (agent/loop.py) ──▶ LLMClient (llm/) ─
   error case), exact to the cent; 300 hypothesis examples per property.
 - **Agent, offline:** scripted fake LLM tests for the loop, guard, handoff and step limit
   (run in CI, no API key).
-- **Agent, live:** 10 scenarios (cost question, line-by-line total, "why do I pay this",
-  documents, mixed lenses → handoff, pressure to guess → handoff, English). Each run is
+- **Agent, live:** 11 scenarios (cost question, line-by-line total, "why do I pay this",
+  documents, mixed lenses → handoff, pressure to guess → handoff, unclear contract term →
+  handoff, English). Each run is
   checked by code: unsupported euros, expected out-of-pocket present, handoff as expected,
   tools called. Repeated *k* times to report **pass^k** (τ-bench): a scenario counts only if
   it passes every time — what matters for a member is the worst run, not the average.
@@ -82,7 +83,7 @@ member question ─▶ agent loop (agent/loop.py) ──▶ LLMClient (llm/) ─
 
 - Scope: crowns and glasses (frame + 2 lenses) for adults, one public coverage table.
 - Quotes are structured JSON; reading a PDF/photo devis is not built yet.
-- The live bench is 10 scenarios, not a simulated-member bench; free-tier quotas limit
+- The live bench is 11 scenarios, not a simulated-member bench; free-tier quotas limit
   how many runs fit in a day.
 - Renewal periods and annual ceilings need claim history and are not checked.
 - Domain rules and golden cases are sourced and signed off by the owner.
