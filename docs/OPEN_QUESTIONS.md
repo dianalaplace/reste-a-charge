@@ -49,11 +49,11 @@ non-official sources or implied by official wording; **low** = convention, no so
 The table does not define "dents visibles", does not say "au maximum" for the frame, and
 says nothing about rounding. Diana decided:
 
-- **ASSUMPTION-1 kept: positions 1–5 are visible.** It is the most common reading in insurer
-  tables (E1, E2), and the wider reading is the one more favourable to the member; in French
-  law an unclear term of a standard-form contract is read against the party that drafted it
-  (Code civil art. 1190; Code de la consommation L211-1). The narrower reading (1–4) is the
-  regulatory scope of the 100 % Santé basket for ceramic crowns, which is a different question.
+- **ASSUMPTION-1 kept: positions 1–5 are visible.** The table never defines "dents visibles".
+  Most insurer tables read it as incisors, canines and premolars (E1, E2); the 100 % Santé
+  basket uses a narrower scope (up to the first premolar), but that rule decides which crowns
+  are in the basket, not how this contract labels teeth. The choice only matters for a
+  free-price crown on a second premolar, and D12 now tests it.
 - **ASSUMPTION-5 kept: one cap per equipment, frame as a sub-limit.** Same structure as
   R871-2 ("dont 100 € au maximum pour la monture", S4), as other insurers' wording, and as the
   table's own rule that separate purchases of one equipment add up to the cap.

@@ -80,6 +80,10 @@ def run_turn(llm: LLMClient, conversation: Conversation, user_text: str) -> Turn
                 )
             )
             continue
+        if conversation.ctx.required_handoff and conversation.ctx.handoff_reason is None:
+            # A computation failed or depended on an unclear term: the case goes to a human
+            # even if the model forgot to call handoff_to_human (enforced in code, ADR 0003).
+            conversation.ctx.handoff_reason = conversation.ctx.required_handoff
         return _result(conversation, answer, calls, step)
 
     conversation.ctx.handoff_reason = conversation.ctx.handoff_reason or "max_steps_reached"
