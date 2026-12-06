@@ -12,3 +12,7 @@ node_modules/
 web/dist/
 evals/runs/
 .DS_Store
+
+# Third-party source PDFs: kept locally, referenced by URL in docs/DOMAIN.md
+data/coverage/sources/*.pdf
+logs/

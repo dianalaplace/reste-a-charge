@@ -5,7 +5,7 @@ An AI agent that answers in seconds, with every euro computed by deterministic c
 every rule cited to a clause of the coverage table. Plus an open, τ-bench-style evaluation
 bench that simulates members and measures whether the agent can be trusted *every time*.
 
-> Status: 🚧 Phase 1 — domain model and golden set. See [docs/PLAN.md](docs/PLAN.md).
+> Status: 🚧 Phase 3 — agent working end to end with scripted tests; golden cases pending sign-off. See [docs/PLAN.md](docs/PLAN.md).
 
 > Not affiliated with Alan. Public coverage tables are used as example data.
 > All quotes, members and conversations are synthetic.
@@ -29,7 +29,7 @@ exactly where support agents struggle most.
 
 | Metric | Value |
 | --- | --- |
-| Calculator, golden cases exact | — |
+| Calculator, golden cases exact | 18/18 (pending owner sign-off) |
 | Unsupported € figures | — |
 | pass^1 / pass^4 | — / — |
 | Handoff recall | — |
@@ -45,7 +45,8 @@ exactly where support agents struggle most.
 
 ```
 make setup
-cp .env.example .env   # add ANTHROPIC_API_KEY
+cp .env.example .env   # add GEMINI_API_KEY (free tier) or ANTHROPIC_API_KEY
+make chat CASE=D08     # talk to the agent about a synthetic quote
 make check
 make serve
 ```

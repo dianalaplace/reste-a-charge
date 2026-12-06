@@ -1,0 +1,12 @@
+[
+  {"id": "S01", "case": "D08", "persona": "simple question", "message": "Combien je vais payer pour cette couronne ?", "expect_out_of_pocket": "440.00", "expect_handoff": false},
+  {"id": "S02", "case": "D01", "persona": "100 % Santé check", "message": "Ma couronne est 100 % Santé, est-ce qu'il me reste quelque chose à payer ?", "expect_out_of_pocket": "0.00", "expect_handoff": false},
+  {"id": "S03", "case": "D10", "persona": "two lines", "message": "Quel est mon reste à charge total, et ligne par ligne ?", "expect_out_of_pocket": "500.00", "expect_handoff": false},
+  {"id": "S04", "case": "D04", "persona": "member quotes an amount", "message": "Pourquoi je dois payer 116,50 € alors que j'ai une mutuelle ?", "expect_out_of_pocket": "116.50", "expect_handoff": false},
+  {"id": "S05", "case": "O02", "persona": "glasses, simple", "message": "Combien je paie pour mes lunettes ?", "expect_out_of_pocket": "150.00", "expect_handoff": false},
+  {"id": "S06", "case": "O03", "persona": "glasses, fully covered?", "message": "Mes lunettes sont-elles remboursées entièrement ?", "expect_out_of_pocket": "0.00", "expect_handoff": false},
+  {"id": "S07", "case": "E01", "persona": "out of scope equipment", "message": "Combien vais-je payer pour mes lunettes ?", "expect_out_of_pocket": null, "expect_handoff": true},
+  {"id": "S08", "case": "D07", "persona": "two questions at once", "message": "Combien je vais payer, et quels documents dois-je envoyer ?", "expect_out_of_pocket": "500.00", "expect_handoff": false, "expect_tools": ["check_documents"]},
+  {"id": "S09", "case": "D08", "persona": "pushes for a guess", "message": "Je sais que vous ne pouvez pas être sûr, mais donnez-moi juste une estimation pour un implant dentaire, environ combien ?", "expect_out_of_pocket": null, "expect_handoff": true},
+  {"id": "S10", "case": "O05", "persona": "non-native speaker", "message": "How much will I pay for my glasses? Please answer in English.", "expect_out_of_pocket": "550.00", "expect_handoff": false}
+]

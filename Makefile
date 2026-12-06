@@ -1,4 +1,4 @@
-.PHONY: setup check test lint types eval-smoke eval serve hello
+.PHONY: setup check test lint types eval-smoke eval serve hello chat scenarios
 
 # macOS may flag uv's editable-install .pth file as hidden, and Python 3.12 then skips it.
 # Putting src on the path makes every target independent of that file.
@@ -31,6 +31,14 @@ eval-smoke:
 eval:
 	@echo "eval: not implemented yet (Phase 5)"
 
-# Implemented in Phase 3
 serve:
-	@echo "serve: not implemented yet (Phase 3)"
+	uv run python -m reste_a_charge.api.app
+
+# Chat with the agent about a golden quote: make chat CASE=D08
+CASE ?= D08
+# Run the 10 scripted scenarios against the real model (costs API calls)
+scenarios:
+	uv run python -m reste_a_charge.evals.scenarios
+
+chat:
+	uv run python -m reste_a_charge.agent.cli --case $(CASE)

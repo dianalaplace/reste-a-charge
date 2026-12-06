@@ -24,6 +24,8 @@ class ToolUseBlock(BaseModel):
     id: str
     name: str
     input: JsonObject
+    signature: str | None = None
+    """Opaque provider data to send back unchanged (e.g. Gemini thought signature, base64)."""
 
 
 class ToolResultBlock(BaseModel):

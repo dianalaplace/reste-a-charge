@@ -1,0 +1,58 @@
+[
+  {
+    "id": "secu.optical.frame.class-a",
+    "category": "optical",
+    "act_type": "frame",
+    "basket": "100_sante",
+    "label": "Monture classe A",
+    "brss": null,
+    "rate_percent": "60",
+    "price_cap": null,
+    "source_url": "https://www.ameli.fr/assure/remboursements/rembourse/soins-protheses-dentaires-optique-audition/lunettes-lentilles",
+    "source_title": "ameli — Lunettes et lentilles (classe A, 100 % Santé)",
+    "effective_from": "2026-01-01",
+    "note": "Rate 60 % is ASSUMPTION-3; BRSS from the devis (ASSUMPTION-2)."
+  },
+  {
+    "id": "secu.optical.lens.class-a",
+    "category": "optical",
+    "act_type": "lens",
+    "basket": "100_sante",
+    "label": "Verre classe A",
+    "brss": null,
+    "rate_percent": "60",
+    "price_cap": null,
+    "source_url": "https://www.ameli.fr/assure/remboursements/rembourse/soins-protheses-dentaires-optique-audition/lunettes-lentilles",
+    "source_title": "ameli — Lunettes et lentilles (classe A, 100 % Santé)",
+    "effective_from": "2026-01-01",
+    "note": "Rate 60 % is ASSUMPTION-3; BRSS from the devis (ASSUMPTION-2)."
+  },
+  {
+    "id": "secu.optical.frame.class-b",
+    "category": "optical",
+    "act_type": "frame",
+    "basket": "libre",
+    "label": "Monture classe B",
+    "brss": "0.05",
+    "rate_percent": "60",
+    "price_cap": null,
+    "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000038376529",
+    "source_title": "Arrêté du 9 avril 2019 — tarifs de responsabilité, optique médicale",
+    "effective_from": "2019-04-09",
+    "note": "Rate 60 % is ASSUMPTION-3; adult frame BRSS is ASSUMPTION-7."
+  },
+  {
+    "id": "secu.optical.lens.class-b",
+    "category": "optical",
+    "act_type": "lens",
+    "basket": "libre",
+    "label": "Verre classe B",
+    "brss": "0.05",
+    "rate_percent": "60",
+    "price_cap": null,
+    "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000038376529",
+    "source_title": "Arrêté du 9 avril 2019 — tarifs de responsabilité, optique médicale",
+    "effective_from": "2019-04-09",
+    "note": "Per lens. Rate 60 % is ASSUMPTION-3."
+  }
+]

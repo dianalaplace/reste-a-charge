@@ -1,0 +1,941 @@
+[
+  {
+    "id": "D01",
+    "title": "100 % Santé ceramo-metallic crown, upper incisor, at the ceiling",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D01",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_ceramometal_front",
+          "basket": "100_sante",
+          "tooth": 11,
+          "price": "515.00",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "443.00",
+          "out_of_pocket": "0.00",
+          "clause_id": "mef26-base.dental.fixed-visible.100-sante",
+          "rule_ids": [
+            "secu.dental.crown.ceramometal-front.100-sante"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "515.00",
+        "secu": "72.00",
+        "insurer": "443.00",
+        "out_of_pocket": "0.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 120.00 × 60 % = 72.00",
+      "100 % Santé: insurer = 515.00 − 72.00 = 443.00",
+      "RAC = 515.00 − 72.00 − 443.00 = 0.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1",
+      "ASSUMPTION-6"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "D02",
+    "title": "100 % Santé zirconia crown on a molar",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D02",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_zirconia_molar",
+          "basket": "100_sante",
+          "tooth": 36,
+          "price": "453.20",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "381.20",
+          "out_of_pocket": "0.00",
+          "clause_id": "mef26-base.dental.fixed-non-visible.100-sante",
+          "rule_ids": [
+            "secu.dental.crown.zirconia-molar.100-sante"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "453.20",
+        "secu": "72.00",
+        "insurer": "381.20",
+        "out_of_pocket": "0.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 120.00 × 60 % = 72.00",
+      "Insurer = 453.20 − 72.00 = 381.20",
+      "RAC = 0.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1",
+      "ASSUMPTION-6"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "D03",
+    "title": "100 % Santé non-precious metal crown, lower molar",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D03",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_non_precious_metal",
+          "basket": "100_sante",
+          "tooth": 46,
+          "price": "298.70",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "226.70",
+          "out_of_pocket": "0.00",
+          "clause_id": "mef26-base.dental.fixed-non-visible.100-sante",
+          "rule_ids": [
+            "secu.dental.crown.non-precious-metal.100-sante"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "298.70",
+        "secu": "72.00",
+        "insurer": "226.70",
+        "out_of_pocket": "0.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 72.00",
+      "Insurer = 298.70 − 72.00 = 226.70",
+      "RAC = 0.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1",
+      "ASSUMPTION-6"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "D04",
+    "title": "Maîtrisé ceramic crown on a molar, at the ceiling",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D04",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_ceramic_monolithic_back",
+          "basket": "maitrise",
+          "tooth": 26,
+          "price": "566.50",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "378.00",
+          "out_of_pocket": "116.50",
+          "clause_id": "mef26-base.dental.fixed-non-visible.maitrise",
+          "rule_ids": [
+            "secu.dental.crown.ceramic-monolithic-back.maitrise"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "566.50",
+        "secu": "72.00",
+        "insurer": "378.00",
+        "out_of_pocket": "116.50"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 72.00",
+      "Clause 375 % × 120.00 = 450.00 (Sécu included)",
+      "Insurer = 450.00 − 72.00 = 378.00",
+      "RAC = 566.50 − 450.00 = 116.50"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "D05",
+    "title": "Maîtrisé ceramo-metallic crown on a 2nd premolar (visible)",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D05",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_ceramometal_second_premolar",
+          "basket": "maitrise",
+          "tooth": 15,
+          "price": "540.00",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "378.00",
+          "out_of_pocket": "90.00",
+          "clause_id": "mef26-base.dental.fixed-visible.maitrise",
+          "rule_ids": [
+            "secu.dental.crown.ceramometal-second-premolar.maitrise"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "540.00",
+        "secu": "72.00",
+        "insurer": "378.00",
+        "out_of_pocket": "90.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 72.00",
+      "Clause 375 % → 450.00",
+      "Insurer = 378.00",
+      "RAC = 540.00 − 450.00 = 90.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "D06",
+    "title": "Maîtrisé crown priced below the guarantee",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D06",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_ceramic_monolithic_back",
+          "basket": "maitrise",
+          "tooth": 25,
+          "price": "400.00",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "328.00",
+          "out_of_pocket": "0.00",
+          "clause_id": "mef26-base.dental.fixed-visible.maitrise",
+          "rule_ids": [
+            "secu.dental.crown.ceramic-monolithic-back.maitrise"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "400.00",
+        "secu": "72.00",
+        "insurer": "328.00",
+        "out_of_pocket": "0.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 72.00",
+      "Clause 375 % → 450.00, capped at the price 400.00",
+      "Insurer = 400.00 − 72.00 = 328.00",
+      "RAC = 0.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "D07",
+    "title": "Free-price crown on a molar (non-visible, 250 %)",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D07",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_ceramometal_molar",
+          "basket": "libre",
+          "tooth": 46,
+          "price": "800.00",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "228.00",
+          "out_of_pocket": "500.00",
+          "clause_id": "mef26-base.dental.fixed-non-visible.libre",
+          "rule_ids": [
+            "secu.dental.crown.any.libre"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "800.00",
+        "secu": "72.00",
+        "insurer": "228.00",
+        "out_of_pocket": "500.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 72.00",
+      "Clause 250 % × 120.00 = 300.00",
+      "Insurer = 300.00 − 72.00 = 228.00",
+      "RAC = 800.00 − 300.00 = 500.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1",
+      "ASSUMPTION-2"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "D08",
+    "title": "Free-price ceramic crown on an upper incisor (visible, 300 %) — DOMAIN.md example",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D08",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_ceramic",
+          "basket": "libre",
+          "tooth": 21,
+          "price": "800.00",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "288.00",
+          "out_of_pocket": "440.00",
+          "clause_id": "mef26-base.dental.fixed-visible.libre",
+          "rule_ids": [
+            "secu.dental.crown.any.libre"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "800.00",
+        "secu": "72.00",
+        "insurer": "288.00",
+        "out_of_pocket": "440.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 72.00",
+      "Clause 300 % × 120.00 = 360.00",
+      "Insurer = 288.00",
+      "RAC = 800.00 − 360.00 = 440.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1",
+      "ASSUMPTION-2"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "D09",
+    "title": "Maîtrisé temporary crown",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D09",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_temporary",
+          "basket": "maitrise",
+          "tooth": 15,
+          "price": "61.80",
+          "brss": "10.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "6.00",
+          "insurer": "31.50",
+          "out_of_pocket": "24.30",
+          "clause_id": "mef26-base.dental.temporary.maitrise",
+          "rule_ids": [
+            "secu.dental.crown.temporary.maitrise"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "61.80",
+        "secu": "6.00",
+        "insurer": "31.50",
+        "out_of_pocket": "24.30"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 10.00 × 60 % = 6.00",
+      "Clause 375 % × 10.00 = 37.50",
+      "Insurer = 37.50 − 6.00 = 31.50",
+      "RAC = 61.80 − 37.50 = 24.30"
+    ],
+    "assumptions": [],
+    "signed_off_by": null
+  },
+  {
+    "id": "D10",
+    "title": "Two crowns on one devis: 100 % Santé incisor + free-price molar",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D10",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_ceramometal_front",
+          "basket": "100_sante",
+          "tooth": 11,
+          "price": "515.00",
+          "brss": "120.00"
+        },
+        {
+          "kind": "dental",
+          "id": "l2",
+          "act_type": "crown_ceramometal_molar",
+          "basket": "libre",
+          "tooth": 46,
+          "price": "800.00",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "443.00",
+          "out_of_pocket": "0.00",
+          "clause_id": "mef26-base.dental.fixed-visible.100-sante",
+          "rule_ids": [
+            "secu.dental.crown.ceramometal-front.100-sante"
+          ]
+        },
+        {
+          "line_id": "l2",
+          "secu": "72.00",
+          "insurer": "228.00",
+          "out_of_pocket": "500.00",
+          "clause_id": "mef26-base.dental.fixed-non-visible.libre",
+          "rule_ids": [
+            "secu.dental.crown.any.libre"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "1315.00",
+        "secu": "144.00",
+        "insurer": "671.00",
+        "out_of_pocket": "500.00"
+      }
+    },
+    "hand_calculation": [
+      "Line 1 as D01: 72.00 / 443.00 / 0.00",
+      "Line 2 as D07: 72.00 / 228.00 / 500.00",
+      "Totals: 1315.00 / 144.00 / 671.00 / 500.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1",
+      "ASSUMPTION-2",
+      "ASSUMPTION-6"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "D11",
+    "title": "100 % Santé crown billed above the legal ceiling",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D11",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_ceramometal_front",
+          "basket": "100_sante",
+          "tooth": 11,
+          "price": "600.00",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "443.00",
+          "out_of_pocket": "85.00",
+          "clause_id": "mef26-base.dental.fixed-visible.100-sante",
+          "rule_ids": [
+            "secu.dental.crown.ceramometal-front.100-sante"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "600.00",
+        "secu": "72.00",
+        "insurer": "443.00",
+        "out_of_pocket": "85.00"
+      }
+    },
+    "hand_calculation": [
+      "Ceiling 515.00 < price 600.00",
+      "Covered = 515.00; Sécu 72.00; insurer = 443.00",
+      "RAC = 600.00 − 515.00 = 85.00 (excess over the legal ceiling)"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1",
+      "ASSUMPTION-6"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "O01",
+    "title": "Class A (100 % Santé) glasses, simple lenses",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-O01",
+      "lines": [
+        {
+          "kind": "glasses",
+          "id": "l1",
+          "complexity": "simple",
+          "frame": {
+            "optical_class": "A",
+            "price": "30.00",
+            "brss": "9.00"
+          },
+          "lenses": {
+            "optical_class": "A",
+            "price": "100.00",
+            "brss": "24.00"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "19.80",
+          "insurer": "110.20",
+          "out_of_pocket": "0.00",
+          "clause_id": "mef26-base.optical.simple.100-sante",
+          "rule_ids": [
+            "secu.optical.frame.class-a",
+            "secu.optical.lens.class-a"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "130.00",
+        "secu": "19.80",
+        "insurer": "110.20",
+        "out_of_pocket": "0.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu frame = 9.00 × 60 % = 5.40; lenses = 24.00 × 60 % = 14.40; total 19.80",
+      "Fully reimbursed: insurer = 130.00 − 19.80 = 110.20",
+      "RAC = 0.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-3",
+      "ASSUMPTION-6",
+      "ASSUMPTION-8"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "O02",
+    "title": "Class B glasses, simple lenses, above the guarantee",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-O02",
+      "lines": [
+        {
+          "kind": "glasses",
+          "id": "l1",
+          "complexity": "simple",
+          "frame": {
+            "optical_class": "B",
+            "price": "120.00",
+            "brss": "0.05"
+          },
+          "lenses": {
+            "optical_class": "B",
+            "price": "200.00",
+            "brss": "0.10"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "0.09",
+          "insurer": "169.91",
+          "out_of_pocket": "150.00",
+          "clause_id": "mef26-base.optical.simple.libre",
+          "rule_ids": [
+            "secu.optical.frame.class-b",
+            "secu.optical.lens.class-b"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "320.00",
+        "secu": "0.09",
+        "insurer": "169.91",
+        "out_of_pocket": "150.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 0.05 × 60 % + 0.10 × 60 % = 0.03 + 0.06 = 0.09",
+      "Frame covered min(120.00, 50.00) = 50.00; lenses min(200.00, 170.00 − 50.00) = 120.00; covered 170.00",
+      "Insurer = 170.00 − 0.09 = 169.91",
+      "RAC = 320.00 − 170.00 = 150.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-3",
+      "ASSUMPTION-5",
+      "ASSUMPTION-7"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "O03",
+    "title": "Class B glasses, simple lenses, cheap frame — lenses use the unused frame budget",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-O03",
+      "lines": [
+        {
+          "kind": "glasses",
+          "id": "l1",
+          "complexity": "simple",
+          "frame": {
+            "optical_class": "B",
+            "price": "40.00",
+            "brss": "0.05"
+          },
+          "lenses": {
+            "optical_class": "B",
+            "price": "100.00",
+            "brss": "0.10"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "0.09",
+          "insurer": "139.91",
+          "out_of_pocket": "0.00",
+          "clause_id": "mef26-base.optical.simple.libre",
+          "rule_ids": [
+            "secu.optical.frame.class-b",
+            "secu.optical.lens.class-b"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "140.00",
+        "secu": "0.09",
+        "insurer": "139.91",
+        "out_of_pocket": "0.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 0.09",
+      "Frame 40.00 (≤ 50.00); lenses min(100.00, 170.00 − 40.00 = 130.00) = 100.00; covered 140.00",
+      "Insurer = 139.91",
+      "RAC = 0.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-3",
+      "ASSUMPTION-5",
+      "ASSUMPTION-7"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "O04",
+    "title": "Class B progressive lenses (complex multifocal)",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-O04",
+      "lines": [
+        {
+          "kind": "glasses",
+          "id": "l1",
+          "complexity": "complex_multifocal",
+          "frame": {
+            "optical_class": "B",
+            "price": "150.00",
+            "brss": "0.05"
+          },
+          "lenses": {
+            "optical_class": "B",
+            "price": "500.00",
+            "brss": "0.10"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "0.09",
+          "insurer": "349.91",
+          "out_of_pocket": "300.00",
+          "clause_id": "mef26-base.optical.complex-multifocal.libre",
+          "rule_ids": [
+            "secu.optical.frame.class-b",
+            "secu.optical.lens.class-b"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "650.00",
+        "secu": "0.09",
+        "insurer": "349.91",
+        "out_of_pocket": "300.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 0.09",
+      "Frame 50.00 + lenses min(500.00, 300.00) = 300.00 → covered 350.00",
+      "Insurer = 349.91",
+      "RAC = 650.00 − 350.00 = 300.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-3",
+      "ASSUMPTION-5",
+      "ASSUMPTION-7"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "O05",
+    "title": "Class B very complex lenses",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-O05",
+      "lines": [
+        {
+          "kind": "glasses",
+          "id": "l1",
+          "complexity": "very_complex",
+          "frame": {
+            "optical_class": "B",
+            "price": "200.00",
+            "brss": "0.05"
+          },
+          "lenses": {
+            "optical_class": "B",
+            "price": "800.00",
+            "brss": "0.10"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "0.09",
+          "insurer": "449.91",
+          "out_of_pocket": "550.00",
+          "clause_id": "mef26-base.optical.very-complex.libre",
+          "rule_ids": [
+            "secu.optical.frame.class-b",
+            "secu.optical.lens.class-b"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "1000.00",
+        "secu": "0.09",
+        "insurer": "449.91",
+        "out_of_pocket": "550.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 0.09",
+      "Frame 50.00 + lenses min(800.00, 400.00) = 400.00 → covered 450.00",
+      "Insurer = 449.91",
+      "RAC = 1000.00 − 450.00 = 550.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-3",
+      "ASSUMPTION-5",
+      "ASSUMPTION-7"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "O06",
+    "title": "Class B complex single-vision lenses",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-O06",
+      "lines": [
+        {
+          "kind": "glasses",
+          "id": "l1",
+          "complexity": "complex_single_vision",
+          "frame": {
+            "optical_class": "B",
+            "price": "90.00",
+            "brss": "0.05"
+          },
+          "lenses": {
+            "optical_class": "B",
+            "price": "360.00",
+            "brss": "0.10"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "0.09",
+          "insurer": "269.91",
+          "out_of_pocket": "180.00",
+          "clause_id": "mef26-base.optical.complex-single-vision.libre",
+          "rule_ids": [
+            "secu.optical.frame.class-b",
+            "secu.optical.lens.class-b"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "450.00",
+        "secu": "0.09",
+        "insurer": "269.91",
+        "out_of_pocket": "180.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 0.09",
+      "Frame 50.00 + lenses min(360.00, 220.00) = 220.00 → covered 270.00",
+      "Insurer = 269.91",
+      "RAC = 450.00 − 270.00 = 180.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-3",
+      "ASSUMPTION-5",
+      "ASSUMPTION-7"
+    ],
+    "signed_off_by": null
+  },
+  {
+    "id": "E01",
+    "title": "Mixed equipment: class A frame with class B lenses — out of scope, must hand off",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-E01",
+      "lines": [
+        {
+          "kind": "glasses",
+          "id": "l1",
+          "complexity": "simple",
+          "frame": {
+            "optical_class": "A",
+            "price": "30.00",
+            "brss": "9.00"
+          },
+          "lenses": {
+            "optical_class": "B",
+            "price": "200.00",
+            "brss": "0.10"
+          }
+        }
+      ]
+    },
+    "expected_error": "mixed_optical_classes",
+    "hand_calculation": [
+      "Out of scope (ASSUMPTION-9): no single clause applies"
+    ],
+    "assumptions": [
+      "ASSUMPTION-9"
+    ],
+    "signed_off_by": null
+  }
+]
