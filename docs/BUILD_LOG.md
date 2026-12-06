@@ -146,3 +146,12 @@ Observed weak spots (reading the answers, not caught by the checks):
 - compute_reimbursement sometimes called twice (S05, S06, S10) — wasted calls.
 Claude mistakes caught: default model id `gemini-2.5-flash` was a guess and is retired (404);
 free-tier daily quota (20/day on 3.8-flash) not anticipated — burned by the first run.
+
+## 2026-12-06 — Phase 3 — Answer polish after the first real run
+Prompt (summary): fix the three weak spots seen in real answers, then PR to main.
+Decision: fix at the source, in tool outputs, not only in the prompt: lines are described as the
+member knows them ("couronne, dent 46"), amounts are pre-formatted in French ("440,00 €"), and
+a second compute_reimbursement call returns a note that nothing changed. Playbook → version 2.
+Result: `make check` 47 tests. Real rerun on gemini-3.5-flash-lite: 10/10, no internal ids and
+no dot-formatted amounts in answers; double computation down from 3 to 2 scenarios (one run
+each, so not a measured improvement). Report: `evals/reports/scenarios-20261205T230746.json`.

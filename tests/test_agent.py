@@ -35,7 +35,11 @@ def test_happy_path_answer_uses_only_computed_amounts() -> None:
     assert not turn.handed_off
     assert [c.name for c in turn.tool_calls] == ["compute_reimbursement"]
     tool_result = conversation.messages[2].content[0]
-    assert isinstance(tool_result, ToolResultBlock) and "440.00 €" in tool_result.content
+    assert (
+        isinstance(tool_result, ToolResultBlock)
+        and "440,00 €" in tool_result.content
+        and "l1" not in tool_result.content
+    )
 
 
 def test_guard_rejects_invented_amount_then_accepts_rewrite() -> None:
@@ -84,6 +88,28 @@ def test_max_steps_forces_handoff() -> None:
     turn = run_turn(llm, new_conversation(golden_quote("D01")), "?")
     assert turn.handed_off and turn.handoff_reason == "max_steps_reached"
     assert turn.steps == MAX_STEPS
+
+
+def test_french_money_format() -> None:
+    from reste_a_charge.agent.tools import fr_euros
+
+    assert fr_euros(Decimal("1315")) == "1\u00a0315,00 €"
+    assert fr_euros(Decimal("0.09")) == "0,09 €"
+    assert euro_amounts(fr_euros(Decimal("1315"))) == [Decimal("1315.00")]
+
+
+def test_second_computation_says_it_is_unchanged() -> None:
+    llm = FakeLLM(
+        [
+            tool_call("compute_reimbursement"),
+            tool_call("compute_reimbursement", call_id="c2"),
+            text_response(GOOD_ANSWER),
+        ]
+    )
+    conversation = new_conversation(golden_quote("D08"))
+    run_turn(llm, conversation, "Combien ?")
+    second = conversation.messages[4].content[0]
+    assert isinstance(second, ToolResultBlock) and "no need to call again" in second.content
 
 
 def test_euro_parser_handles_french_formats() -> None:

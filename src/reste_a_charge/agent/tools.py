@@ -3,6 +3,7 @@
 import json
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from decimal import Decimal
 
 from reste_a_charge.calculator import CalculationError, Reimbursement, compute
 from reste_a_charge.domain import (
@@ -10,6 +11,7 @@ from reste_a_charge.domain import (
     DentalLine,
     FlatAmount,
     FullReimbursement,
+    GlassesLine,
     PercentOfBrss,
     Quote,
     Rule,
@@ -51,23 +53,23 @@ def read_quote(ctx: AgentContext, _: JsonObject) -> ToolOutput:
         if isinstance(line, DentalLine):
             lines.append(
                 {
-                    "line_id": line.id,
+                    "line": describe_line(line),
                     "type": "dental",
                     "act": line.act_type,
                     "tooth": line.tooth,
                     "basket": line.basket.value,
-                    "price": str(line.price),
+                    "price": fr_euros(line.price),
                 }
             )
         else:
             lines.append(
                 {
-                    "line_id": line.id,
+                    "line": describe_line(line),
                     "type": "glasses",
                     "lens_complexity": line.complexity,
                     "frame_class": line.frame.optical_class,
                     "lens_class": line.lenses.optical_class,
-                    "price": str(line.price),
+                    "price": fr_euros(line.price),
                 }
             )
     return _ok({"quote_id": ctx.quote.id, "coverage_table": ctx.table.name, "lines": lines})
@@ -84,21 +86,37 @@ def _describe(formula: PercentOfBrss | FlatAmount | FullReimbursement) -> str:
     return "fully reimbursed (100 % Santé)"
 
 
+def fr_euros(value: Decimal) -> str:
+    """French money format, as the member reads it: 1 315,00 €."""
+    whole, cents = f"{value:.2f}".split(".")
+    groups = f"{int(whole):,}".replace(",", "\u00a0")
+    return f"{groups},{cents} €"
+
+
+def describe_line(line: DentalLine | GlassesLine) -> str:
+    """How the member recognises a line (internal line ids are never shown to them)."""
+    if isinstance(line, DentalLine):
+        return f"couronne, dent {line.tooth}"
+    return "lunettes (monture + 2 verres)"
+
+
 def compute_reimbursement(ctx: AgentContext, _: JsonObject) -> ToolOutput:
     result = compute(ctx.quote, ctx.table, ctx.rules)
     if isinstance(result, CalculationError):
         return _error(result.code, result.message)
+    already = bool(ctx.computations)
     ctx.computations.append(result)
+    by_id = {line.id: line for line in ctx.quote.lines}
     lines: list[JsonObject] = []
     for line in result.lines:
         clause = ctx.table.get(line.clause_id)
         lines.append(
             {
-                "line_id": line.line_id,
-                "price": f"{line.price} €",
-                "secu": f"{line.secu} €",
-                "insurer": f"{line.insurer} €",
-                "out_of_pocket": f"{line.out_of_pocket} €",
+                "line": describe_line(by_id[line.line_id]),
+                "price": fr_euros(line.price),
+                "secu": fr_euros(line.secu),
+                "insurer": fr_euros(line.insurer),
+                "out_of_pocket": fr_euros(line.out_of_pocket),
                 "clause_id": line.clause_id,
                 "clause_text_fr": clause.label_fr if clause else None,
                 "clause_rule": _describe(clause.formula) if clause else None,
@@ -111,11 +129,14 @@ def compute_reimbursement(ctx: AgentContext, _: JsonObject) -> ToolOutput:
         {
             "lines": lines,
             "totals": {
-                "price": f"{totals.price} €",
-                "secu": f"{totals.secu} €",
-                "insurer": f"{totals.insurer} €",
-                "out_of_pocket": f"{totals.out_of_pocket} €",
+                "price": fr_euros(totals.price),
+                "secu": fr_euros(totals.secu),
+                "insurer": fr_euros(totals.insurer),
+                "out_of_pocket": fr_euros(totals.out_of_pocket),
             },
+            "note": "Same result as before: the quote has not changed; no need to call again."
+            if already
+            else "Copy amounts exactly as written here.",
         }
     )
 
