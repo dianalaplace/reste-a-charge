@@ -34,6 +34,7 @@ def test_tool_calls_are_exposed() -> None:
 def test_cost_is_exact_decimal() -> None:
     usage = Usage(input_tokens=1_000_000, output_tokens=500_000)
     assert cost_usd("claude-sonnet-5-5", usage) == Decimal("7.00")  # 2.00 + 0.5 * 10.00
+    assert cost_usd("gemini-3.5-flash-lite", usage) == Decimal("1.55")  # 0.30 + 0.5 * 2.50
     assert cost_usd("unknown-model", usage) is None
 
 
