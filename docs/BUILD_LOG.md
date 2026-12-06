@@ -183,3 +183,10 @@ each, so not a measured improvement). Report: `evals/reports/scenarios-20261205T
   8/8 handoffs, 0/32 false handoffs, median 3.3 s and $0.0013 per conversation (paid-tier).
 - **Docs:** README rewritten in English with results; `docs/DESIGN.md`; `docs/DEMO_SCRIPT.md`.
 - **Weak:** 10 scenarios is small; same model as in development (no held-out scenarios).
+
+## 2026-12-06 — Repo tidy before applying
+Prompt (summary): put the repo in order for reviewers.
+Decision: keep the public repo about the work itself. Interview-preparation notes
+(defense notes, mock-interview prompt, Russian start note) moved out of the repo; the build
+prompts stay as evidence. The claim about Alan's AI Supervisors now links to Alan's own blog post.
+Result: no dead links; `make check` green.

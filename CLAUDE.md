@@ -107,7 +107,7 @@ data/
 evals/         bench: personas, tasks, simulator, judges, reports
 tests/         unit + property tests
 web/           React UI + trace viewer
-docs/          plan, evaluation, stack, domain, defense, ADRs, build log
+docs/          plan, evaluation, stack, domain, design, ADRs, build log
 prompts/       the prompts Diana gives you, per phase (keep them — they are evidence)
 ```
 

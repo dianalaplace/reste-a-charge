@@ -109,15 +109,7 @@ Tasks
 - 2–3 targeted fixes (prompt, tool design, handoff rule). Before/after table.
 - React UI: upload a quote, chat, see the cited breakdown. Trace viewer page.
 - README with results, 2-page design doc (`docs/DESIGN.md`), 2-minute demo video.
-- Defense prep: `docs/DEFENSE.md` Q&A bank rehearsed.
 
 Exit criteria
 - Before/after improvement on at least one metric, with the reason explained.
 - A stranger can run the demo from README in under 10 minutes.
-
----
-
-## Apply early
-
-Alan reviews applications on a rolling basis. Apply after Phase 3 with the working agent
-and a clear "what's next" (the bench), then keep pushing to the repo.
