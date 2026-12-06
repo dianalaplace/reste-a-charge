@@ -37,8 +37,9 @@ serve:
 # Chat with the agent about a golden quote: make chat CASE=D08
 CASE ?= D08
 # Run the 10 scripted scenarios against the real model (costs API calls)
+TRIALS ?= 1
 scenarios:
-	uv run python -m reste_a_charge.evals.scenarios
+	uv run python -m reste_a_charge.evals.scenarios --trials $(TRIALS)
 
 chat:
 	uv run python -m reste_a_charge.agent.cli --case $(CASE)
