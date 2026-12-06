@@ -1,6 +1,6 @@
 # Golden cases
 
-`cases.json`: 17 hand-computed cases (11 dental, 6 optics) + 1 expected-error case, all on the
+`cases.json`: 18 hand-computed cases (12 dental, 6 optics) + 1 expected-error case, all on the
 Alan MEF 2026 base table. Quotes are synthetic. Each case lists its hand calculation, the
 assumptions it relies on (see `docs/OPEN_QUESTIONS.md`) and `signed_off_by`.
 

@@ -56,7 +56,7 @@ member question ─▶ agent loop (agent/loop.py) ──▶ LLMClient (llm/) ─
 ## Why these choices
 
 - **Deterministic calculator instead of LLM math.** A support answer with a wrong euro is
-  worse than no answer. The calculator is covered by 18 hand-computed golden cases and
+  worse than no answer. The calculator is covered by 19 hand-computed golden cases and
   hypothesis property tests (e.g. `secu + insurer + out_of_pocket == price`, never negative).
 - **Tools without ids the model must type.** The context holds the quote; tools take no
   UUIDs, so the model cannot mistype one.
@@ -68,7 +68,7 @@ member question ─▶ agent loop (agent/loop.py) ──▶ LLMClient (llm/) ─
 
 ## Evaluation
 
-- **Calculator:** 18 golden cases (crowns in the three baskets, glasses class A/B, one
+- **Calculator:** 19 golden cases (crowns in the three baskets, glasses class A/B, one
   error case), exact to the cent; 300 hypothesis examples per property.
 - **Agent, offline:** scripted fake LLM tests for the loop, guard, handoff and step limit
   (run in CI, no API key).

@@ -44,8 +44,26 @@ non-official sources or implied by official wording; **low** = convention, no so
 | E11 | [MAPA / Mutualité — exemples de remboursement](https://www.mapa-assurances.fr/content/download/5908/171164/version/2/file/20231114_EDR_RL.pdf) |
 | E12 | [JeChange — 2026 ceiling update for crowns](https://www.jechange.fr/assurance/mutuelle-sante/news/couronne-ceramique-molaire-zircone-0-euro-100-sante) |
 
-## What Diana still needs to confirm
+## Decisions on the open readings (Diana, 2026-12-06)
 
-Only the low/medium items matter for the numbers: ASSUMPTION-1 (2nd premolar visible or not),
-ASSUMPTION-5 (sub-limit reading) and ASSUMPTION-4 (rounding convention). The rest are confirmed
-by official sources or do not change any reste à charge.
+The table does not define "dents visibles", does not say "au maximum" for the frame, and
+says nothing about rounding. Diana decided:
+
+- **ASSUMPTION-1 kept: positions 1–5 are visible.** It is the most common reading in insurer
+  tables (E1, E2), and the wider reading is the one more favourable to the member; in French
+  law an unclear term of a standard-form contract is read against the party that drafted it
+  (Code civil art. 1190; Code de la consommation L211-1). The narrower reading (1–4) is the
+  regulatory scope of the 100 % Santé basket for ceramic crowns, which is a different question.
+- **ASSUMPTION-5 kept: one cap per equipment, frame as a sub-limit.** Same structure as
+  R871-2 ("dont 100 € au maximum pour la monture", S4), as other insurers' wording, and as the
+  table's own rule that separate purchases of one equipment add up to the cap.
+- **ASSUMPTION-4 kept as an explicit convention**, not presented as a rule: no golden case
+  needs rounding.
+
+**What the review found.** Before this review no golden case could tell the readings apart:
+D05 and D06 sit in the maîtrisé basket (375 % for visible and non-visible teeth alike), and in
+O03 the lenses cost less than either lens limit. A calculator switched to the other reading
+would still have passed. Fix: new case **D12** (free-price crown on tooth 15: 300 % vs 250 %,
+RAC 340 € vs 400 €) and **O03** lenses raised to 125 € (RAC 0 € vs 5 €). Checked by
+mutation: switching the calculator to positions 1–4 fails D05, D06 and D12; switching to a
+fixed frame/lens split fails O03.

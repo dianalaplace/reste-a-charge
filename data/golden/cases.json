@@ -559,6 +559,57 @@
     "signed_off_by": null
   },
   {
+    "id": "D12",
+    "title": "Free-price ceramic crown on a 2nd premolar (visible under ASSUMPTION-1, 300 %)",
+    "table_id": "mef26-base",
+    "quote": {
+      "id": "quote-D12",
+      "lines": [
+        {
+          "kind": "dental",
+          "id": "l1",
+          "act_type": "crown_ceramic",
+          "basket": "libre",
+          "tooth": 15,
+          "price": "700.00",
+          "brss": "120.00"
+        }
+      ]
+    },
+    "expected": {
+      "lines": [
+        {
+          "line_id": "l1",
+          "secu": "72.00",
+          "insurer": "288.00",
+          "out_of_pocket": "340.00",
+          "clause_id": "mef26-base.dental.fixed-visible.libre",
+          "rule_ids": [
+            "secu.dental.crown.any.libre"
+          ]
+        }
+      ],
+      "totals": {
+        "price": "700.00",
+        "secu": "72.00",
+        "insurer": "288.00",
+        "out_of_pocket": "340.00"
+      }
+    },
+    "hand_calculation": [
+      "Sécu = 120.00 × 60 % = 72.00",
+      "Tooth 15 = 2nd premolar, visible (ASSUMPTION-1): clause 300 % × 120.00 = 360.00 (Sécu included)",
+      "Insurer = 360.00 − 72.00 = 288.00",
+      "RAC = 700.00 − 360.00 = 340.00",
+      "Discriminates ASSUMPTION-1: as a non-visible tooth (250 % → 300.00) the RAC would be 400.00"
+    ],
+    "assumptions": [
+      "ASSUMPTION-1",
+      "ASSUMPTION-2"
+    ],
+    "signed_off_by": null
+  },
+  {
     "id": "O01",
     "title": "Class A (100 % Santé) glasses, simple lenses",
     "table_id": "mef26-base",
@@ -691,7 +742,7 @@
           },
           "lenses": {
             "optical_class": "B",
-            "price": "100.00",
+            "price": "125.00",
             "brss": "0.10"
           }
         }
@@ -702,7 +753,7 @@
         {
           "line_id": "l1",
           "secu": "0.09",
-          "insurer": "139.91",
+          "insurer": "164.91",
           "out_of_pocket": "0.00",
           "clause_id": "mef26-base.optical.simple.libre",
           "rule_ids": [
@@ -712,17 +763,18 @@
         }
       ],
       "totals": {
-        "price": "140.00",
+        "price": "165.00",
         "secu": "0.09",
-        "insurer": "139.91",
+        "insurer": "164.91",
         "out_of_pocket": "0.00"
       }
     },
     "hand_calculation": [
-      "Sécu = 0.09",
-      "Frame 40.00 (≤ 50.00); lenses min(100.00, 170.00 − 40.00 = 130.00) = 100.00; covered 140.00",
-      "Insurer = 139.91",
-      "RAC = 0.00"
+      "Sécu = 0.05 × 60 % + 0.10 × 60 % = 0.03 + 0.06 = 0.09",
+      "Frame 40.00 (≤ 50.00); lenses min(125.00, 170.00 − 40.00 = 130.00) = 125.00; covered 165.00",
+      "Insurer = 165.00 − 0.09 = 164.91",
+      "RAC = 165.00 − 165.00 = 0.00",
+      "Discriminates ASSUMPTION-5: with a fixed split (lenses ≤ 120.00) the RAC would be 5.00"
     ],
     "assumptions": [
       "ASSUMPTION-3",

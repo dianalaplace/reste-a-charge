@@ -33,7 +33,7 @@ and must not pick the reading. That is what this project is about.
 
 | What | Result |
 | --- | --- |
-| Calculator vs hand-computed golden cases | **18/18 exact to the cent** (owner sign-off pending) |
+| Calculator vs hand-computed golden cases | **19/19 exact to the cent** (owner sign-off pending) |
 | Calculator property tests (hypothesis) | 300 examples per property, e.g. Sécu + insurer + RAC = price |
 | Live agent, 10 scenarios × 4 runs | **40/40** runs pass |
 | **pass^4** (scenario passes in all 4 runs) | **1.0** (was 0.9 before the guard fix below) |
@@ -90,7 +90,7 @@ Needs Python 3.12 and [uv](https://docs.astral.sh/uv/). A free Gemini key comes 
 ```bash
 make setup
 cp .env.example .env      # then put your GEMINI_API_KEY in .env
-make check                # lint + mypy strict + 53 tests, no key needed
+make check                # lint + mypy strict + 54 tests, no key needed
 make chat CASE=D08        # talk to the agent about the 800 € crown
 make scenarios TRIALS=4   # the live bench (about 120 model calls)
 make serve                # Flask API on :5000

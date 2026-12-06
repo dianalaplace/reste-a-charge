@@ -190,3 +190,12 @@ Decision: keep the public repo about the work itself. Interview-preparation note
 (defense notes, mock-interview prompt, Russian start note) moved out of the repo; the build
 prompts stay as evidence. The claim about Alan's AI Supervisors now links to Alan's own blog post.
 Result: no dead links; `make check` green.
+
+## 2026-12-06 — Golden review: decisions on open readings, two cases that test them
+Prompt (summary): Diana reviewed ASSUMPTION-1, -4 and -5 with the table (A1) and other
+insurers' wording, and agreed with the proposals.
+Decision: keep all three readings (see OPEN_QUESTIONS.md, with the legal argument).
+Finding: no golden case discriminated between the readings, so a calculator using the other
+reading would have passed. Added D12 (libre crown on tooth 15) and raised O03 lenses to 125 €.
+Result: mutation check — positions 1–4 fails D05, D06, D12; a fixed frame/lens split fails O03.
+`make check`: 54 tests passed. Golden set: 18 cases + 1 expected error, sign-off next.
