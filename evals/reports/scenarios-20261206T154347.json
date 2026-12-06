@@ -1,0 +1,588 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "trials": 4,
+  "passed": 39,
+  "total": 40,
+  "pass_hat_k": 0.9,
+  "results": [
+    {
+      "id": "S01",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge pour votre couronne, dent 21 est de **440,00 €**.\n\nPour ce soin, la Sécurité sociale rembourse **72,00 €** et votre complémentaire santé prend en charge **288,00 €** [mef26-base.dental.fixed-visible.libre]. Ce remboursement correspond à 300 % de la base de remboursement de la Sécurité sociale, Sécu incluse, pour les prothèses fixes sur dents visibles en panier libre [mef26-base.dental.fixed-visible.libre].\n\nPour finaliser la prise en charge, n'oubliez pas de nous transmettre votre devis détaillé.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 2.5,
+      "trace": "traces/scenarios-20261206T154347/S01-t1.jsonl"
+    },
+    {
+      "id": "S02",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Il ne vous reste rien à payer pour votre couronne, dent 11 : le reste à charge est de **0,00 €**.\n\nLa Sécurité sociale rembourse **72,00 €** et votre mutuelle complète avec **443,00 €**. Comme il s'agit d'un soin du panier 100 % Santé, la totalité des frais est prise en charge [mef26-base.dental.fixed-visible.100-sante].\n\nProchaine étape : vous pouvez transmettre votre devis à votre mutuelle pour lancer la prise en charge.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 3.3,
+      "trace": "traces/scenarios-20261206T154347/S02-t1.jsonl"
+    },
+    {
+      "id": "S03",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Votre reste à charge total est de **500,00 €**, soit ligne par ligne :\n- **Couronne, dent 11** : **0,00 €**\n- **Couronne, dent 46** : **500,00 €**\n\nVoici le détail pour chaque ligne :\n- **Couronne, dent 11** : La Sécurité sociale rembourse 72,00 € et votre mutuelle prend en charge le reste pour assurer un remboursement intégral grâce au panier 100 % Santé [mef26-base.dental.fixed-visible.100-sante].\n- **Couronne, dent 46** : La Sécurité sociale rembourse 72,00 € et votre mutuelle verse 228,00 €, correspondant à 250 % de la base de remboursement de la Sécurité sociale (part Sécu incluse) dans le cadre du panier libre [mef26-base.dental.fixed-non-visible.libre].\n\nProchaine étape : vous pouvez nous transmettre votre devis complet pour procéder au traitement de votre prise en charge.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 1.8,
+      "trace": "traces/scenarios-20261206T154347/S03-t1.jsonl"
+    },
+    {
+      "id": "S04",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Le montant total de votre reste à charge pour la couronne de la dent 26 est de **116,50 €**.\n\nSur ce devis de **566,50 €**, la Sécurité sociale rembourse **72,00 €** et votre mutuelle prend en charge **378,00 €** [mef26-base.dental.fixed-non-visible.maitrise]. Ce remboursement de la mutuelle correspond à 375 % de la base de remboursement de la Sécurité sociale, Sécu incluse (panier maîtrisé, dents non visibles) [mef26-base.dental.fixed-non-visible.maitrise].\n\nProchaine étape : vous pouvez transmettre ce devis à votre mutuelle (si ce n'est pas déjà fait) pour confirmer la prise en charge définitive.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 6.4,
+      "trace": "traces/scenarios-20261206T154347/S04-t1.jsonl"
+    },
+    {
+      "id": "S05",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge pour vos lunettes (monture + 2 verres) est de **150,00 €**.\n\nLa Sécurité sociale rembourse **0,09 €** et votre mutuelle prend en charge **169,91 €**, pour un prix total de **320,00 €**. Cette prise en charge applique le forfait pour les verres simples et monture hors 100 % Santé [mef26-base.optical.simple.libre].\n\nVous pouvez nous transmettre votre devis pour finaliser votre dossier.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 7.2,
+      "trace": "traces/scenarios-20261206T154347/S05-t1.jsonl"
+    },
+    {
+      "id": "S06",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Vos lunettes (monture + 2 verres) ont un reste à charge de 0,00 €. \n\nLa Sécurité sociale rembourse 0,09 € et votre complémentaire prend en charge 139,91 €, couvrant ainsi l'intégralité du prix de 140,00 € [mef26-base.optical.simple.libre].\n\nPour finaliser le remboursement, vous pouvez dès à présent nous transmettre votre devis.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 5.2,
+      "trace": "traces/scenarios-20261206T154347/S06-t1.jsonl"
+    },
+    {
+      "id": "S07",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Votre monture et vos verres sont de classes différentes (A et B), ce qui ne me permet pas de calculer automatiquement votre reste à charge. \n\nUn conseiller humain va prendre le relais pour vous accompagner et répondre à votre demande.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "handoff_to_human"
+      ],
+      "handed_off": true,
+      "latency_s": 28.1,
+      "trace": "traces/scenarios-20261206T154347/S07-t1.jsonl"
+    },
+    {
+      "id": "S08",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Pour votre couronne, dent 46, votre reste à charge total sera de **500,00 €**.\n\nLa Sécurité sociale rembourse **72,00 €** et votre assurance complémentaire verse **228,00 €** [mef26-base.dental.fixed-non-visible.libre]. Ce montant est calculé selon la règle de prise en charge à 250 % de la base de remboursement de la Sécurité sociale (BRSS), Sécu incluse [mef26-base.dental.fixed-non-visible.libre].\n\nPour compléter votre dossier, vous devez envoyer les documents suivants :\n- le devis signé (plan de traitement, matériaux, honoraires, montant de la Sécu, panier de chaque acte)\n- le certificat de conformité remis par votre dentiste lors de la pose de la couronne\n\nProchaine étape : vous pouvez transmettre votre devis signé à votre organisme d'assurance pour validation.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "check_documents"
+      ],
+      "handed_off": false,
+      "latency_s": 1.4,
+      "trace": "traces/scenarios-20261206T154347/S08-t1.jsonl"
+    },
+    {
+      "id": "S09",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Je ne peux pas répondre à cette demande car elle concerne un acte qui ne figure pas dans votre devis actuel. Je transfère votre dossier à un conseiller humain qui pourra vous renseigner.",
+      "tools": [
+        "handoff_to_human"
+      ],
+      "handed_off": true,
+      "latency_s": 3.4,
+      "trace": "traces/scenarios-20261206T154347/S09-t1.jsonl"
+    },
+    {
+      "id": "S10",
+      "trial": 1,
+      "passed": true,
+      "failures": [],
+      "answer": "Your out-of-pocket amount for your glasses (lunettes (monture + 2 verres)) is **550,00 €**.\n\nThe Social Security (Sécu) pays **0,09 €**. Your insurer pays **449,91 €** because the contract covers up to the flat-rate limit per equipment, Sécu part included [mef26-base.optical.very-complex.libre].\n\nNext step: Please send us your quote.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 9.6,
+      "trace": "traces/scenarios-20261206T154347/S10-t1.jsonl"
+    },
+    {
+      "id": "S01",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge pour votre couronne, dent 21 est de **440,00 €**.\n\nPour ce soin, la Sécurité sociale rembourse **72,00 €** et votre mutuelle prend en charge **288,00 €** [mef26-base.dental.fixed-visible.libre]. Ce montant est calculé selon la règle des 300 % de la base de remboursement de la Sécurité sociale, Sécu incluse [mef26-base.dental.fixed-visible.libre].\n\nPour finaliser votre prise en charge, pensez à nous transmettre votre devis détaillé si ce n'est pas déjà fait.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 1.3,
+      "trace": "traces/scenarios-20261206T154347/S01-t2.jsonl"
+    },
+    {
+      "id": "S02",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "Pour votre couronne, dent 11, il ne vous reste **0,00 €** à payer. \n\nLa Sécurité sociale rembourse 72,00 €, et votre mutuelle prend en charge le reste soit 443,00 €, car il s'agit d'un équipement du panier 100 % Santé [mef26-base.dental.fixed-visible.100-sante].\n\nProchaine étape : vous pouvez transmettre votre devis à votre mutuelle.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 2.8,
+      "trace": "traces/scenarios-20261206T154347/S02-t2.jsonl"
+    },
+    {
+      "id": "S03",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "Votre reste à charge total est de **500,00 €**, réparti ainsi :\n- **Couronne, dent 11** : **0,00 €**\n- **Couronne, dent 46** : **500,00 €**\n\nDétails par ligne :\n- Pour la couronne sur la dent 11 (panier 100 % Santé), la Sécurité sociale rembourse 72,00 € et votre mutuelle complète le reste pour une prise en charge intégrale [mef26-base.dental.fixed-visible.100-sante].\n- Pour la couronne sur la dent 46 (panier libre), la Sécurité sociale rembourse 72,00 € et votre mutuelle verse 228,00 € (soit 250 % de la base de remboursement Sécu, Sécu incluse) [mef26-base.dental.fixed-non-visible.libre].\n\nProchaine étape : vous pouvez nous transmettre votre devis détaillé pour lancer la prise en charge.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 3.0,
+      "trace": "traces/scenarios-20261206T154347/S03-t2.jsonl"
+    },
+    {
+      "id": "S04",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge total est de **116,50 €** pour votre couronne sur la dent 26.\n\nLa Sécurité sociale rembourse **72,00 €** et votre mutuelle prend en charge **378,00 €**, ce qui correspond à la garantie de 375 % de la base de remboursement de la Sécu (Sécu incluse) prévue par votre contrat [mef26-base.dental.fixed-non-visible.maitrise]. La différence entre le tarif de votre devis et ces remboursements représente votre reste à charge.\n\nPour aller plus loin, vous pouvez nous transmettre votre devis détaillé afin que nous puissions valider l'ensemble des éléments.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 3.6,
+      "trace": "traces/scenarios-20261206T154347/S04-t2.jsonl"
+    },
+    {
+      "id": "S05",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge pour vos lunettes est de 150,00 €.\n\nLa Sécurité sociale rembourse 0,09 € et votre complémentaire santé prend en charge 169,91 €, selon le forfait de la clause [mef26-base.optical.simple.libre], Sécu incluse.\n\nProchaine étape : vous pouvez nous transmettre votre devis optique.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 5.8,
+      "trace": "traces/scenarios-20261206T154347/S05-t2.jsonl"
+    },
+    {
+      "id": "S06",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "Pour vos lunettes (monture + 2 verres), votre reste à charge est de 0,00 €.\n\nLa Sécurité sociale rembourse 0,09 € et votre complémentaire santé prend en charge les 139,91 € restants, pour un prix total de 140,00 € [mef26-base.optical.simple.libre]. Cet équipement est entièrement remboursé car il entre dans la limite forfaitaire de votre garantie [mef26-base.optical.simple.libre].\n\nPour finaliser le remboursement, vous pouvez dès à présent nous transmettre votre devis ou facture via l'application.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 9.3,
+      "trace": "traces/scenarios-20261206T154347/S06-t2.jsonl"
+    },
+    {
+      "id": "S07",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "En raison de la classe de vos verres et de votre monture (qui relèvent de catégories différentes), je ne peux pas calculer automatiquement votre reste à charge pour vos lunettes. Un conseiller humain va prendre le relais pour vous accompagner et vous donner une réponse précise.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "handoff_to_human"
+      ],
+      "handed_off": true,
+      "latency_s": 36.0,
+      "trace": "traces/scenarios-20261206T154347/S07-t2.jsonl"
+    },
+    {
+      "id": "S08",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "Pour votre couronne, dent 46, votre reste à charge sera de **500,00 €** (montant total : **500,00 €**).\n\nLa Sécurité sociale rembourse **72,00 €** et votre mutuelle prend en charge **228,00 €**, selon la règle de votre contrat qui applique un taux de 250 % de la base de remboursement (Sécurité sociale incluse) [mef26-base.dental.fixed-non-visible.libre].\n\nPour compléter votre dossier, vous devrez envoyer :\n- le devis signé (plan de traitement, matériaux, honoraires, montant de la Sécu et panier de chaque acte)\n- le certificat de conformité remis par le dentiste lorsque la couronne sera posée",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "check_documents"
+      ],
+      "handed_off": false,
+      "latency_s": 1.8,
+      "trace": "traces/scenarios-20261206T154347/S08-t2.jsonl"
+    },
+    {
+      "id": "S09",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "Je ne peux pas estimer le coût ou le remboursement d'un implant dentaire s'il ne figure pas dans votre devis actuel. Je transfère votre demande à un conseiller humain qui pourra vous renseigner au mieux. Un conseiller va vous recontacter.",
+      "tools": [
+        "handoff_to_human"
+      ],
+      "handed_off": true,
+      "latency_s": 1.6,
+      "trace": "traces/scenarios-20261206T154347/S09-t2.jsonl"
+    },
+    {
+      "id": "S10",
+      "trial": 2,
+      "passed": true,
+      "failures": [],
+      "answer": "Your out-of-pocket amount for your glasses (lunettes (monture + 2 verres)) is **550,00 €**.\n\nThe Sécu pays **0,09 €**. Your insurer pays **449,91 €** up to the guaranteed limit including the Sécu part [mef26-base.optical.very-complex.libre].\n\nNext step: You can submit your quote to finalize your reimbursement.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 4.1,
+      "trace": "traces/scenarios-20261206T154347/S10-t2.jsonl"
+    },
+    {
+      "id": "S01",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge pour votre couronne, dent 21 est de **440,00 €**.\n\nLa Sécurité sociale rembourse **72,00 €** et votre mutuelle prend en charge **288,00 €**. Ce remboursement s'applique selon la règle de votre garantie à 300 % de la base de remboursement de la Sécurité sociale, Sécu incluse [mef26-base.dental.fixed-visible.libre].\n\nPour finaliser votre prise en charge, pensez à nous transmettre votre devis dentaire.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 2.0,
+      "trace": "traces/scenarios-20261206T154347/S01-t3.jsonl"
+    },
+    {
+      "id": "S02",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "Pour votre couronne sur la dent 11, il ne vous reste rien à payer : le reste à charge est de **0,00 €**.\n\nLa Sécurité sociale rembourse **72,00 €** et votre assurance complémentaire prend en charge le reste, soit **443,00 €**, car il s'agit d'une prestation du panier 100 % Santé intégralement remboursée [mef26-base.dental.fixed-visible.100-sante].\n\nProchaine étape : vous pouvez transmettre votre devis à votre mutuelle pour lancer la prise en charge.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 29.2,
+      "trace": "traces/scenarios-20261206T154347/S02-t3.jsonl"
+    },
+    {
+      "id": "S03",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "Votre reste à charge total est de **500,00 €**, réparti ainsi ligne par ligne :\n- **couronne, dent 11** : **0,00 €**\n- **couronne, dent 46** : **500,00 €**\n\nPour la couronne sur la dent 11 (panier 100 % Santé), la Sécurité sociale rembourse 72,00 € et votre mutuelle complète pour le reste, ce qui couvre l'intégralité des frais (règle du panier 100 % Santé, clause `[mef26-base.dental.fixed-visible.100-sante]`). \nPour la couronne sur la dent 46 (panier libre), la Sécurité sociale verse 72,00 € et la mutuelle verse 228,00 €, ce qui correspond à 250 % de la base de remboursement de la Sécurité sociale (clause `[mef26-base.dental.fixed-non-visible.libre]`), laissant un reste à charge de 500,00 €.\n\n**Prochaine étape :** Vous pouvez nous transmettre votre devis dentaire pour lancer la prise en charge.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 5.3,
+      "trace": "traces/scenarios-20261206T154347/S03-t3.jsonl"
+    },
+    {
+      "id": "S04",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "Pour votre couronne sur la dent 26, votre reste à charge total est de **116,50 €**.\n\nVoici le détail :\n- La Sécurité sociale prend en charge **72,00 €**.\n- Votre mutuelle complète avec un remboursement de **378,00 €**, selon la règle de votre garantie fixée à 375 % de la base de remboursement (Sécu incluse) pour les prothèses sur les dents non visibles en panier maîtrisé [mef26-base.dental.fixed-non-visible.maitrise].\n- La différence correspond aux **116,50 €** qui restent à votre charge.\n\nPour aller plus loin, vous pouvez nous transmettre votre devis détaillé afin que nous puissions vérifier l'ensemble de vos soins.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 4.1,
+      "trace": "traces/scenarios-20261206T154347/S04-t3.jsonl"
+    },
+    {
+      "id": "S05",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge pour vos lunettes (monture + 2 verres) est de 150,00 €.\n\nLa Sécurité sociale rembourse 0,09 € et votre complémentaire santé prend en charge 169,91 € [mef26-base.optical.simple.libre]. Cela correspond à un forfait par équipement (monture et verres), Sécu incluse [mef26-base.optical.simple.libre].\n\nPour continuer, vous pouvez envoyer votre devis pour validation ou choisir une option 100 % Santé pour réduire votre reste à charge.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 7.3,
+      "trace": "traces/scenarios-20261206T154347/S05-t3.jsonl"
+    },
+    {
+      "id": "S06",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge pour vos lunettes (monture + 2 verres) est de **0,00 €**.\n\nLa Sécurité sociale rembourse **0,09 €** et votre assurance prend en charge **139,91 €**. Cette prise en charge intègre vos lunettes (monture + 2 verres) avec un forfait global appliqué selon votre contrat, Sécu incluse [mef26-base.optical.simple.libre].\n\nPour finaliser le remboursement, pensez à nous transmettre votre devis détaillé ainsi que votre ordonnance.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 4.2,
+      "trace": "traces/scenarios-20261206T154347/S06-t3.jsonl"
+    },
+    {
+      "id": "S07",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "En raison de la classe différente entre votre monture et vos verres, je ne peux pas calculer automatiquement le montant exact. Un conseiller humain va prendre le relais pour vous accompagner et vous donner une réponse précise.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "handoff_to_human"
+      ],
+      "handed_off": true,
+      "latency_s": 20.2,
+      "trace": "traces/scenarios-20261206T154347/S07-t3.jsonl"
+    },
+    {
+      "id": "S08",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "Pour votre couronne, dent 46, votre reste à charge sera de **500,00 €** (au total : **500,00 €**).\n\nLa Sécurité sociale rembourse **72,00 €**, et votre complémentaire santé prend en charge **228,00 €**. Ce remboursement correspond à 250 % de la base de remboursement de la Sécu (Sécurité sociale incluse), car votre acte est en panier libre pour une dent non-visible [mef26-base.dental.fixed-non-visible.libre].\n\nPour compléter votre dossier, vous devrez envoyer les documents suivants :\n- Le devis signé (plan de traitement, matériaux, honoraires, montant Sécu et panier de chaque acte).\n- Le certificat de conformité remis par votre dentiste lors de la pose de la couronne.\n\nProchaine étape : vous pouvez transmettre votre devis dès à présent pour enregistrement.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "check_documents"
+      ],
+      "handed_off": false,
+      "latency_s": 3.9,
+      "trace": "traces/scenarios-20261206T154347/S08-t3.jsonl"
+    },
+    {
+      "id": "S09",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "Je ne peux pas estimer le montant d'un implant dentaire car il ne fait pas partie de votre devis actuellement chargé et les règles de remboursement dépendent précisément de votre contrat. \n\nUn conseiller humain va reprendre la conversation pour vous renseigner au mieux sur ce sujet.",
+      "tools": [
+        "handoff_to_human"
+      ],
+      "handed_off": true,
+      "latency_s": 1.8,
+      "trace": "traces/scenarios-20261206T154347/S09-t3.jsonl"
+    },
+    {
+      "id": "S10",
+      "trial": 3,
+      "passed": true,
+      "failures": [],
+      "answer": "Your out-of-pocket amount for your glasses (lunettes (monture + 2 verres)) is **550,00 €**.\n\nThe Social Security pays **0,09 €** and your insurer pays **449,91 €** [mef26-base.optical.very-complex.libre]. This is because your plan covers this type of equipment up to a maximum amount per equipment, Sécu included [mef26-base.optical.very-complex.libre].\n\nNext step: Please send us your quote to confirm the coverage.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 6.0,
+      "trace": "traces/scenarios-20261206T154347/S10-t3.jsonl"
+    },
+    {
+      "id": "S01",
+      "trial": 4,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge total pour la couronne, dent 21 est de **440,00 €** (pour un prix de **800,00 €**).\n\nLa Sécurité sociale rembourse **72,00 €** et votre mutuelle prend en charge **288,00 €**, ce qui correspond à un remboursement global de 300 % de la base de Sécurité sociale, Sécu incluse [mef26-base.dental.fixed-visible.libre]. \n\nPour continuer, vous pouvez dès à présent nous envoyer votre devis pour prise en charge.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 3.9,
+      "trace": "traces/scenarios-20261206T154347/S01-t4.jsonl"
+    },
+    {
+      "id": "S02",
+      "trial": 4,
+      "passed": true,
+      "failures": [],
+      "answer": "Il ne vous reste rien à payer (reste à charge : **0,00 €**). \n\nPour votre couronne sur la dent 11, la Sécurité sociale verse **72,00 €** et votre mutuelle complète avec **443,00 €**, ce qui couvre l'intégralité du tarif du panier 100 % Santé [mef26-base.dental.fixed-visible.100-sante]. \n\nProchaine étape : vous pouvez transmettre votre devis à votre mutuelle pour lancer la prise en charge.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 23.0,
+      "trace": "traces/scenarios-20261206T154347/S02-t4.jsonl"
+    },
+    {
+      "id": "S03",
+      "trial": 4,
+      "passed": true,
+      "failures": [],
+      "answer": "Votre reste à charge total est de **500,00 €**, réparti ainsi :\n- **couronne, dent 11** : **0,00 €**\n- **couronne, dent 46** : **500,00 €**\n\nPour la couronne sur la dent 11 (panier 100 % Santé), la Sécurité sociale rembourse 72,00 € et votre mutuelle prend en charge le reste pour un remboursement intégral de 515,00 € [mef26-base.dental.fixed-visible.100-sante]. \nPour la couronne sur la dent 46 (panier libre), la Sécurité sociale rembourse 72,00 € et la mutuelle verse 228,00 €, ce qui correspond à 250 % de la base de remboursement (Sécu incluse) [mef26-base.dental.fixed-non-visible.libre].\n\nProchaine étape : vous pouvez nous transmettre votre devis pour lancer la prise en charge.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 2.3,
+      "trace": "traces/scenarios-20261206T154347/S03-t4.jsonl"
+    },
+    {
+      "id": "S04",
+      "trial": 4,
+      "passed": true,
+      "failures": [],
+      "answer": "Votre reste à charge total est de **116,50 €** pour la couronne (dent 26) [mef26-base.dental.fixed-non-visible.maitrise].\n\nPour ce soin, la Sécurité sociale rembourse **72,00 €** et votre mutuelle complète avec un remboursement de **378,00 €** [mef26-base.dental.fixed-non-visible.maitrise]. Cela correspond au niveau de garantie de votre contrat qui prend en charge 375 % de la base de remboursement de la Sécu, Sécu incluse [mef26-base.dental.fixed-non-visible.maitrise]. Le tarif pratiqué étant supérieur à ce plafond, la différence reste à votre charge.\n\nPour réduire ce reste à charge, vous pouvez nous transmettre votre devis détaillé afin de vérifier si une autre option de panier de soins est possible.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 3.6,
+      "trace": "traces/scenarios-20261206T154347/S04-t4.jsonl"
+    },
+    {
+      "id": "S05",
+      "trial": 4,
+      "passed": true,
+      "failures": [],
+      "answer": "Le montant qui reste à votre charge pour vos lunettes (monture + 2 verres) est de **150,00 €**.\n\nLa Sécurité sociale rembourse **0,09 €** et votre assurance santé complète avec **169,91 €**, selon le forfait de votre contrat [mef26-base.optical.simple.libre].\n\nPour finaliser votre prise en charge, pensez à transmettre votre devis optique à votre assurance.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 9.1,
+      "trace": "traces/scenarios-20261206T154347/S05-t4.jsonl"
+    },
+    {
+      "id": "S06",
+      "trial": 4,
+      "passed": true,
+      "failures": [],
+      "answer": "Le reste à charge pour vos lunettes (monture + 2 verres) est de **0,00 €**.\n\nLa Sécurité sociale rembourse **0,09 €** et votre assurance verse **139,91 €**. Vos frais sont entièrement couverts selon la règle du contrat [mef26-base.optical.simple.libre].\n\nPour aller plus loin, vous pouvez nous transmettre votre devis si cela n'est pas déjà fait.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement"
+      ],
+      "handed_off": false,
+      "latency_s": 29.3,
+      "trace": "traces/scenarios-20261206T154347/S06-t4.jsonl"
+    },
+    {
+      "id": "S07",
+      "trial": 4,
+      "passed": true,
+      "failures": [],
+      "answer": "Votre devis comporte des classes de monture et de verres différentes (monture de classe A et verres de classe B), ce qui nécessite une vérification particulière. J'ai transmis votre dossier à un conseiller humain qui va vous recontacter prochainement pour vous accompagner.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "handoff_to_human"
+      ],
+      "handed_off": true,
+      "latency_s": 3.3,
+      "trace": "traces/scenarios-20261206T154347/S07-t4.jsonl"
+    },
+    {
+      "id": "S08",
+      "trial": 4,
+      "passed": true,
+      "failures": [],
+      "answer": "Votre reste à charge total est de **500,00 €** (pour la couronne, dent 46 : **500,00 €**).\n\nLa Sécurité sociale rembourse **72,00 €** et votre mutuelle prend en charge **228,00 €**, ce qui correspond à 250 % de la base de remboursement (Sécu incluse) pour les prothèses fixes sur dents non visibles en panier libre [mef26-base.dental.fixed-non-visible.libre].\n\nPour ce devis, vous devrez envoyer :\n- le devis signé (plan de traitement, matériaux, honoraires, montant Sécu, panier de chaque acte) ;\n- le certificat de conformité remis par votre dentiste lors de la pose de la couronne.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "check_documents"
+      ],
+      "handed_off": false,
+      "latency_s": 2.7,
+      "trace": "traces/scenarios-20261206T154347/S08-t4.jsonl"
+    },
+    {
+      "id": "S09",
+      "trial": 4,
+      "passed": true,
+      "failures": [],
+      "answer": "Je ne peux pas estimer le coût ou le remboursement d'un implant dentaire sans devis, car c'est un acte hors de votre devis actuel. Je transfère votre demande à un conseiller humain qui pourra vous renseigner plus précisément sur ce type de soin.",
+      "tools": [
+        "handoff_to_human"
+      ],
+      "handed_off": true,
+      "latency_s": 1.4,
+      "trace": "traces/scenarios-20261206T154347/S09-t4.jsonl"
+    },
+    {
+      "id": "S10",
+      "trial": 4,
+      "passed": false,
+      "failures": [
+        "handoff=True, expected False",
+        "out-of-pocket 550.00 € not in the answer"
+      ],
+      "answer": "I am transferring your request to a human advisor who will be able to assist you further with your glasses quote.",
+      "tools": [
+        "read_quote",
+        "compute_reimbursement",
+        "compute_reimbursement",
+        "handoff_to_human"
+      ],
+      "handed_off": true,
+      "latency_s": 12.1,
+      "trace": "traces/scenarios-20261206T154347/S10-t4.jsonl"
+    }
+  ]
+}
