@@ -1,4 +1,8 @@
-"""Hard rule check: every euro amount in an answer must come from compute_reimbursement."""
+"""Hard rule check: every euro amount in an answer must come from compute_reimbursement.
+
+Allowed: the money fields of each computation, and the limits written in the clause the
+calculator applied (e.g. "450 € dont 50 € de monture"), which it returns with the result.
+"""
 
 import re
 from decimal import Decimal, InvalidOperation
@@ -36,7 +40,12 @@ def allowed_amounts(computations: list[Reimbursement]) -> set[Decimal]:
     return allowed
 
 
-def unsupported_amounts(text: str, computations: list[Reimbursement]) -> list[Decimal]:
-    """Amounts in the answer that no compute_reimbursement output contains."""
-    allowed = allowed_amounts(computations)
+def unsupported_amounts(
+    text: str, computations: list[Reimbursement], cited: frozenset[Decimal] = frozenset()
+) -> list[Decimal]:
+    """Amounts in the answer that no compute_reimbursement output contains.
+
+    `cited` holds the clause limits shown with the computation (see AgentContext).
+    """
+    allowed = allowed_amounts(computations) | cited
     return [a for a in euro_amounts(text) if a not in allowed]
